@@ -43,6 +43,7 @@
                     <div class="dropdown-menu" id="toolsDropdown">
                         <button class="dropdown-item" id="btn-kalkulator" onclick="switchMainTab('kalkulator')">Kalkulator Z-Score</button>
                         <button class="dropdown-item" id="btn-uts" onclick="switchMainTab('uts')">Biostatistik</button>
+                        <button class="dropdown-item" id="btn-biostat2" onclick="switchMainTab('biostat2')">Biostatistik Lanjut (TM 8–13)</button>
                         <button class="dropdown-item" id="btn-epidemiologi" onclick="switchMainTab('epidemiologi')">Epidemiologi</button>
                         <button class="dropdown-item" id="btn-dinamika" onclick="switchMainTab('dinamika')">Dinamika Kelompok</button>
                         <button class="dropdown-item" id="btn-ergonomi" onclick="switchMainTab('ergonomi')">Ergonomi & Lingkungan Kerja</button>
@@ -87,6 +88,15 @@
                     <h3>Biostatistik</h3>
                     <p>Simulasi pembahasan soal Poisson, Binomial, dan Normal dengan perenderan rumus MathJax yang presisi.</p>
                     <span class="card-link">Lihat Pembahasan &rarr;</span>
+                </div>
+
+                <div class="feature-card" onclick="switchMainTab('biostat2')">
+                    <div class="feature-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h3>Biostatistik Lanjut (TM 8–13)</h3>
+                    <p>Rangkuman rumus Uji Z, t, ANOVA, Kruskal-Wallis, Korelasi, Regresi, Kai Kuadrat, dan 20 bank soal latsol PPT.</p>
+                    <span class="card-link">Mulai Belajar &rarr;</span>
                 </div>
 
                 <div class="feature-card" onclick="switchMainTab('epidemiologi')">
@@ -536,6 +546,80 @@
             </div>
         </section>
 
+        <!-- 10. BIOSTATISTIK LANJUT (TM 8 - TM 13) -->
+        <section id="tab-biostat2" class="tab-content">
+            <div class="page-title">
+                <h2>Biostatistik Inferensial (TM 8 – TM 13)</h2>
+                <p>Rangkuman rumus, syarat uji, cara baca tabel statistik, dan latihan soal dari PPT TM 8 s/d TM 13.</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button class="pill-btn active" id="btn-b2-mode-materi" onclick="switchBiostat2Mode('materi')">1. Materi & Rumus (TM 8–13)</button>
+                    <button class="pill-btn" id="btn-b2-mode-kuis" onclick="switchBiostat2Mode('kuis')">2. Latihan Soal PPT (20 Soal)</button>
+                </div>
+
+                <!-- SUB-TAB A: MATERI & RUMUS -->
+                <div id="b2-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="b2-tm-pills">
+                        <button class="pill-btn active" onclick="showBiostat2Materi('tm8', this)">TM 8: Pendugaan Z</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm9', this)">TM 9: Uji Hipotesis</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm10', this)">TM 10: Uji t</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm11', this)">TM 11: ANOVA & Kruskal</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm12', this)">TM 12: Korelasi & Regresi</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm13', this)">TM 13: Kai Kuadrat</button>
+                    </div>
+                    <div id="b2-materi-display" class="uts-container-box" style="margin-top: 1rem;"></div>
+                </div>
+
+                <!-- SUB-TAB B: KUIS CBT LATSOL PPT -->
+                <div id="b2-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-biostat2" class="start-banner">
+                        <h3>Simulasi Latsol PPT (TM 8 – TM 13)</h3>
+                        <p>Terdiri dari 20 soal latihan dan studi kasus dari PPT perkuliahan lengkap dengan pembahasan hitungan.</p>
+                        <button type="button" class="btn-primary" onclick="startBiostat2Quiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-biostat2" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-biostat2" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-biostat2" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-biostat2">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-biostat2" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-biostat2">1</strong> dari <strong id="quiz-total-num-biostat2">20</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-biostat2" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-biostat2" class="options-container"></div>
+                            <div id="quiz-feedback-biostat2" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-biostat2" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-biostat2" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-biostat2" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-biostat2" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-biostat2" class="score-detail"></p>
+                        <button id="quiz-restart-btn-biostat2" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -551,102 +635,5 @@
     <script src="ergonomi.js"></script>
     <script src="gizi.js"></script>
     <script src="daskespro.js"></script>
-    <script>
-        function switchMainTab(tabName) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.dropdown-item').forEach(btn => btn.classList.remove('active'));
-            
-            const targetTab = document.getElementById('tab-' + tabName);
-            const targetBtn = document.getElementById('btn-' + tabName);
-            
-            if(targetTab) targetTab.classList.add('active');
-            if(targetBtn) targetBtn.classList.add('active');
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            if (tabName === 'kalkulator' && typeof calculateZ === 'function') {
-                setTimeout(calculateZ, 100);
-            }
-        }
-
-        function toggleNavMenu() {
-            document.getElementById('navLinks').classList.toggle('open');
-        }
-
-        function filterFeatures() {
-            const input = document.getElementById('heroSearchInput').value.toLowerCase();
-            const cards = document.querySelectorAll('.feature-card');
-
-            cards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (text.includes(input)) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        function startEpidemiologiQuiz() {
-            const startScreen = document.getElementById("quiz-start-screen");
-            const mainContainer = document.getElementById("quiz-main-container");
-            
-            if (startScreen) startScreen.classList.add("hidden");
-            if (mainContainer) mainContainer.classList.remove("hidden");
-            
-            if (typeof initQuiz === 'function') {
-                initQuiz();
-            }
-        }
-
-        function startDinamikaQuiz() {
-            const startScreen = document.getElementById("quiz-start-screen-dinamika");
-            const mainContainer = document.getElementById("quiz-main-container-dinamika");
-            
-            if (startScreen) startScreen.classList.add("hidden");
-            if (mainContainer) mainContainer.classList.remove("hidden");
-            
-            if (typeof initDinamikaQuiz === 'function') {
-                initDinamikaQuiz();
-            }
-        }
-
-        function startErgonomiQuiz() {
-            const startScreen = document.getElementById("quiz-start-screen-ergonomi");
-            const mainContainer = document.getElementById("quiz-main-container-ergonomi");
-            
-            if (startScreen) startScreen.classList.add("hidden");
-            if (mainContainer) mainContainer.classList.remove("hidden");
-            
-            if (typeof initErgonomiQuiz === 'function') {
-                initErgonomiQuiz();
-            }
-        }
-
-        function startGiziQuiz() {
-            const startScreen = document.getElementById("quiz-start-screen-gizi");
-            const mainContainer = document.getElementById("quiz-main-container-gizi");
-            
-            if (startScreen) startScreen.classList.add("hidden");
-            if (mainContainer) mainContainer.classList.remove("hidden");
-            
-            if (typeof initGiziQuiz === 'function') {
-                initGiziQuiz();
-            }
-        }
-
-        function startDaskesproQuiz() {
-            const startScreen = document.getElementById("quiz-start-screen-daskespro");
-            const mainContainer = document.getElementById("quiz-main-container-daskespro");
-            
-            if (startScreen) startScreen.classList.add("hidden");
-            if (mainContainer) mainContainer.classList.remove("hidden");
-            
-            if (typeof initDaskesproQuiz === 'function') {
-                initDaskesproQuiz();
-            }
-        }
-    </script>
 </body>
 </html>
