@@ -1,16 +1,16 @@
 // =========================================================================
-// MODUL BIOSTATISTIK INFERENSIAL (TM 8 - TM 13) - RATRAKIT v2.0 (EDUKATIF)
-// Dilengkapi: Asisten Penentu Uji, Alur Belajar 4 Tahap, Tabel Kritis, & 20 Soal
+// MODUL BIOSTATISTIK INFERENSIAL (TM 8 - TM 13) - RATRAKIT v2.0
+// Dilengkapi: Peta Jalan Cepat (Cheat Sheet), Materi 4 Tahap, & 20 Soal PPT
 // =========================================================================
 
 const biostat2MateriData = {
   tm8: {
     title: "TM 8: Pendugaan Parameter (Estimasi Titik & Selang)",
-    intuisi: "Dalam penelitian kesehatan masyarakat, kita jarang mengukur seluruh populasi (misal seluruh pasien PJK di Indonesia). Kita mengambil <strong>sampel</strong>, lalu memakai statistik sampel tersebut untuk memperkirakan nilai sebenarnya di populasi melalui rentang kepercayaan (<em>Confidence Interval / CI</em>).",
+    intuisi: "Dalam penelitian kesehatan masyarakat, kita jarang mengukur seluruh populasi (misal seluruh pasien PJK di Indonesia). Kita mengambil <strong>sampel</strong>, lalu memakai data sampel tersebut untuk memperkirakan kisaran nilai sebenarnya di populasi melalui rentang kepercayaan (<em>Confidence Interval / CI</em>).",
     syarat: `
       <ul>
-        <li><strong>Estimasi Rata-rata (Variabel Numerik):</strong> Gunakan <strong>Distribusi Z</strong> jika simpangan baku populasi (\\(\\sigma\\)) diketahui. Gunakan <strong>Distribusi t</strong> (\\(df = n - 1\\)) jika \\(\\sigma\\) populasi tidak diketahui dan diganti simpangan baku sampel (\\(s\\)).</li>
-        <li><strong>Estimasi Proporsi (Variabel Kategorik):</strong> Gunakan <strong>Distribusi Z</strong> dengan syarat ukuran sampel cukup besar (\\(n \\cdot p \\ge 5\\) dan \\(n(1-p) \\ge 5\\)).</li>
+        <li><strong>Estimasi Rata-rata (Angka):</strong> Gunakan <strong>Distribusi Z</strong> jika simpangan baku populasi (\\(\\sigma\\)) diketahui. Gunakan <strong>Distribusi t</strong> (\\(df = n - 1\\)) jika \\(\\sigma\\) populasi tidak diketahui dan diganti simpangan baku sampel (\\(s\\)).</li>
+        <li><strong>Estimasi Proporsi (Persentase):</strong> Gunakan <strong>Distribusi Z</strong> dengan syarat ukuran sampel cukup besar (\\(n \\cdot p \\ge 5\\) dan \\(n(1-p) \\ge 5\\)).</li>
       </ul>
     `,
     rumus: `
@@ -26,7 +26,7 @@ const biostat2MateriData = {
   },
   tm9: {
     title: "TM 9: Konsep Dasar Uji Hipotesis (1 Sampel)",
-    intuisi: "Menguji apakah nilai rata-rata atau proporsi dari satu kelompok sampel berbeda secara bermakna dibandingkan <strong>nilai standar / target nasional / populasi acuan</strong> (misal: apakah kadar kolesterol pasien hipertensi lebih tinggi dari batas normal 190 mg/dL?).",
+    intuisi: "Menguji apakah nilai rata-rata atau persentase dari satu kelompok sampel berbeda secara bermakna dibandingkan <strong>angka standar / target nasional / populasi acuan</strong> (misal: apakah kadar kolesterol pasien hipertensi lebih tinggi dari batas normal 190 mg/dL?).",
     syarat: `
       <ul>
         <li><strong>Hipotesis Nol (\\(H_0\\)):</strong> Selalu menyatakan <em>tidak ada perbedaan</em> (\\(\\mu = \\mu_0\\) atau \\(P = P_0\\)).</li>
@@ -44,7 +44,7 @@ const biostat2MateriData = {
   },
   tm10: {
     title: "TM 10: Uji t Dependen (Berpasangan) & Uji t Independen",
-    intuisi: "Membandingkan rata-rata numerik antara <strong>2 kelompok</strong>. Bedakan hubungan datanya:<br>&bull; <strong>Dependen (Paired):</strong> Subjeknya sama diukur 2 kali (<em>Pre-test vs Post-test</em>) atau pasangan berjodoh.<br>&bull; <strong>Independen (Unpaired):</strong> Dua kelompok subjek yang benar-benar terpisah (misal: kelompok intervensi vs kontrol).",
+    intuisi: "Membandingkan rata-rata angka antara <strong>2 kelompok</strong>. Bedakan jenis orangnya:<br>&bull; <strong>Dependen (Paired):</strong> Orangnya <strong>sama</strong> diukur 2 kali (<em>Sebelum vs Sesudah</em> diberi intervensi).<br>&bull; <strong>Independen (Unpaired):</strong> Dua kelompok orang yang <strong>berbeda</strong> (misal: kelompok pasien jantung vs kelompok pasien kanker).",
     syarat: `
       <ul>
         <li><strong>Syarat Normalitas:</strong> Data harus berdistribusi normal. Jika tidak normal, ganti <strong>Uji t Dependen &rarr; Uji Wilcoxon</strong>, dan <strong>Uji t Independen &rarr; Uji Mann-Whitney</strong>.</li>
@@ -66,11 +66,11 @@ const biostat2MateriData = {
   },
   tm11: {
     title: "TM 11: ANOVA One-Way & Uji Kruskal-Wallis",
-    intuisi: "Bagaimana jika kita ingin membandingkan rata-rata pada <strong>3 kelompok atau lebih (\\(k \\ge 3\\))</strong>, misalnya efektivitas 4 merek obat sakit kepala? Jika kita memakai Uji t berkali-kali, tingkat kesalahan (\\(\\alpha\\)) akan membengkak. Solusinya adalah <strong>ANOVA One-Way</strong> (parametrik) atau <strong>Kruskal-Wallis</strong> (non-parametrik).",
+    intuisi: "Bagaimana jika kita ingin membandingkan rata-rata pada <strong>3 kelompok atau lebih (\\(k \\ge 3\\))</strong>, misalnya efektivitas 4 merek obat sakit kepala? Jika kita memakai Uji t berkali-kali, tingkat kesalahan (\\(\\alpha\\)) akan membengkak. Solusinya adalah <strong>ANOVA One-Way</strong> (jika normal) atau <strong>Kruskal-Wallis</strong> (jika tidak normal).",
     syarat: `
       <ul>
-        <li><strong>ANOVA One-Way:</strong> Variabel dependen numerik, sampel independen, data berdistribusi normal, dan varian antar kelompok homogen.</li>
-        <li><strong>Uji Kruskal-Wallis:</strong> Digunakan jika data numerik <strong>tidak berdistribusi normal</strong>, varian tidak homogen, atau skala data minimal <strong>ordinal</strong> (bekerja berdasarkan peringkat/<em>rank</em>).</li>
+        <li><strong>ANOVA One-Way:</strong> Data berbentuk angka, sampel bebas, data berdistribusi normal, dan varian antar kelompok homogen.</li>
+        <li><strong>Uji Kruskal-Wallis:</strong> Digunakan jika data angka <strong>tidak berdistribusi normal</strong>, varian tidak homogen, atau skala data minimal <strong>ordinal</strong> (bekerja berdasarkan peringkat/<em>rank</em>).</li>
       </ul>
     `,
     rumus: `
@@ -85,10 +85,10 @@ const biostat2MateriData = {
   },
   tm12: {
     title: "TM 12: Korelasi Pearson & Regresi Linier Sederhana",
-    intuisi: "Menganalisis hubungan antara <strong>dua variabel numerik</strong> (\\(X\\) dan \\(Y\\)):<br>&bull; <strong>Korelasi (\\(r\\)):</strong> Mengukur seberapa erat dan ke mana arah hubungannya (positif/searah atau negatif/berlawanan arah).<br>&bull; <strong>Regresi Linier (\\(Y = a + bX\\)):</strong> Membuat persamaan garis prediksi untuk memperkirakan nilai \\(Y\\) jika nilai \\(X\\) diketahui.",
+    intuisi: "Menganalisis hubungan antara <strong>dua variabel angka</strong> (\\(X\\) dan \\(Y\\)):<br>&bull; <strong>Korelasi (\\(r\\)):</strong> Mengukur seberapa erat dan ke mana arah hubungannya (positif/searah atau negatif/berlawanan arah).<br>&bull; <strong>Regresi Linier (\\(Y = a + bX\\)):</strong> Membuat persamaan garis prediksi untuk memperkirakan nilai \\(Y\\) jika nilai \\(X\\) diketahui.",
     syarat: `
       <ul>
-        <li>Kedua variabel (\\(X\\) dan \\(Y\\)) berskala numerik (interval/rasio) dan berdistribusi normal (jika tidak normal, gunakan <strong>Korelasi Spearman</strong>).</li>
+        <li>Kedua variabel (\\(X\\) dan \\(Y\\)) berbentuk angka dan berdistribusi normal (jika tidak normal, gunakan <strong>Korelasi Spearman</strong>).</li>
         <li><strong>Koefisien Determinasi (\\(R^2 = r^2\\)):</strong> Menunjukkan berapa persen variasi variabel \\(Y\\) yang mampu dijelaskan oleh variabel \\(X\\).</li>
       </ul>
     `,
@@ -104,10 +104,10 @@ const biostat2MateriData = {
   },
   tm13: {
     title: "TM 13: Uji Kai Kuadrat (Chi-Square / \\(\\chi^2\\))",
-    intuisi: "Menguji apakah ada hubungan atau perbedaan proporsi antara <strong>dua variabel kategorik</strong> yang disusun dalam tabel silang (kontingensi), misalnya hubungan tingkat pendidikan (Rendah/Sedang/Tinggi) dengan kejadian anemia (Ya/Tidak).",
+    intuisi: "Menguji apakah ada hubungan atau perbedaan proporsi antara <strong>dua variabel kategori</strong> yang disusun dalam tabel silang, misalnya hubungan tingkat pendidikan (Rendah/Sedang/Tinggi) dengan kejadian anemia (Ya/Tidak).",
     syarat: `
       <ul>
-        <li>Data berbentuk <strong>frekuensi (cacah)</strong> pada variabel kategorik (nominal/ordinal).</li>
+        <li>Data berbentuk <strong>jumlah orang/frekuensi</strong> pada kelompok kategori.</li>
         <li><strong>Syarat Mutlak Frekuensi Harapan (\\(E\\)):</strong><br>
         1. Tidak boleh ada satu pun sel yang memiliki nilai harapan \\(E < 1\\).<br>
         2. Sel dengan nilai harapan \\(E < 5\\) tidak boleh lebih dari <strong>20% dari total seluruh sel</strong>.</li>
@@ -125,7 +125,7 @@ const biostat2MateriData = {
   }
 };
 
-// Bank Soal Latsol & Studi Kasus dari PPT TM 8 - TM 13 (20 Soal dengan Notasi LaTeX Rapi)
+// Bank Soal Latsol & Studi Kasus dari PPT TM 8 - TM 13 (20 Soal)
 const biostat2QuizData = [
   // --- TM 8: PENDUGAAN PARAMETER Z (Soal 1-4) ---
   {
@@ -433,90 +433,86 @@ function switchBiostat2Mode(mode) {
   }
 }
 
-// Asisten Interaktif Penentu Jenis Uji Statistik
-function updateDecisionHelper() {
-  const varType = document.getElementById("b2-dec-var")?.value;
-  const groupCount = document.getElementById("b2-dec-group")?.value;
-  const normalCond = document.getElementById("b2-dec-normal")?.value;
-  const outEl = document.getElementById("b2-dec-result");
-  if (!outEl || !varType) return;
-
-  let rekom = "";
-  let alasan = "";
-
-  if (varType === "cat_cat") {
-    rekom = "Uji Kai Kuadrat (Chi-Square) [TM 13]";
-    alasan = "Kedua variabel berbentuk kategorik (frekuensi). Pastikan tidak ada sel dengan harapan \\(E < 1\\) dan maksimal 20% sel \\(E < 5\\). Jika pada tabel \\(2\\times 2\\) masih ada \\(E < 5\\), gunakan <strong>Uji Fisher Exact</strong>.";
-  } else if (varType === "num_num") {
-    rekom = "Korelasi Pearson & Regresi Linier Sederhana [TM 12]";
-    alasan = "Kedua variabel berbentuk numerik. Gunakan Korelasi (\\(r\\)) untuk mengukur keeratan hubungan dan Regresi (\\(Y = a + bX\\)) untuk memprediksi nilai \\(Y\\). Jika tidak normal, gunakan <strong>Korelasi Spearman</strong>.";
-  } else if (varType === "cat_num") {
-    if (groupCount === "1") {
-      rekom = "Uji Beda Mean 1 Sampel (Uji Z atau Uji t) [TM 9]";
-      alasan = "Membandingkan 1 kelompok sampel dengan nilai standar populasi. Pakai <strong>Uji Z</strong> jika \\(\\sigma\\) populasi diketahui, atau <strong>Uji t</strong> jika hanya \\(s\\) sampel yang diketahui.";
-    } else if (groupCount === "2_paired") {
-      rekom = normalCond === "yes" ? "Uji t Dependen (Paired t-Test) [TM 10]" : "Uji Wilcoxon (Non-Parametrik) [TM 10]";
-      alasan = normalCond === "yes"
-        ? "Membandingkan 2 pengukuran berpasangan (misal <em>pre-test vs post-test</em> subjek yang sama) dengan selisih data berdistribusi normal."
-        : "Karena syarat distribusi normal pada data berpasangan tidak terpenuhi, gunakan padanan non-parametriknya yaitu <strong>Uji Wilcoxon</strong>.";
-    } else if (groupCount === "2_indep") {
-      rekom = normalCond === "yes" ? "Uji t Independen (diawali Uji F Varian) [TM 10]" : "Uji Mann-Whitney (Non-Parametrik) [TM 10]";
-      alasan = normalCond === "yes"
-        ? "Membandingkan 2 kelompok subjek yang terpisah dan berdistribusi normal. Lakukan <strong>Uji F</strong> dulu untuk menentukan rumus varian sama atau berbeda."
-        : "Karena data 2 kelompok independen tidak berdistribusi normal, gunakan padanan non-parametriknya yaitu <strong>Uji Mann-Whitney</strong>.";
-    } else if (groupCount === "3plus") {
-      rekom = normalCond === "yes" ? "Uji ANOVA One-Way (Uji F) [TM 11]" : "Uji Kruskal-Wallis (Non-Parametrik) [TM 11]";
-      alasan = normalCond === "yes"
-        ? "Membandingkan rata-rata 3 kelompok atau lebih secara serentak tanpa menaikkan risiko kesalahan Tipe I (\\(\\alpha\\))."
-        : "Karena data pada 3 kelompok atau lebih tidak berdistribusi normal, gunakan <strong>Uji Kruskal-Wallis</strong> berbasis peringkat.";
+// Klik pintas dari Tabel Peta Jalan ke Tab Materi terkait
+function jumpToMateriTM(tmKey) {
+  const pills = document.querySelectorAll("#b2-tm-pills .pill-btn");
+  let targetBtn = null;
+  pills.forEach(btn => {
+    if (btn.getAttribute("onclick")?.includes(`'${tmKey}'`)) {
+      targetBtn = btn;
     }
-  }
-
-  outEl.innerHTML = `<strong>Rekomendasi Uji: ${rekom}</strong><br><span style="font-size: 0.92rem;">${alasan}</span>`;
-  renderMathJaxB2(outEl);
+  });
+  showBiostat2Materi(tmKey, targetBtn);
+  const displayBox = document.getElementById("b2-materi-display");
+  if (displayBox) displayBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
-// Render Materi & Rumus dengan Alur Belajar 4 Tahap (TM 8 - TM 13)
+// Render Materi & Rumus dengan Peta Jalan Tabel & Alur Belajar 4 Tahap (TM 8 - TM 13)
 function showBiostat2Materi(tmKey, btnEl) {
   const materiSection = document.getElementById("b2-materi-section");
-  // Sisipkan Asisten Penentu Uji di bagian atas materi jika belum ada
-  if (materiSection && !document.getElementById("b2-decision-box")) {
-    const helperDiv = document.createElement("div");
-    helperDiv.id = "b2-decision-box";
-    helperDiv.className = "info-box";
-    helperDiv.style.cssText = "margin-bottom: 1.25rem; border-left: 4px solid var(--primary-color, #4f46e5);";
-    helperDiv.innerHTML = `
-      <div style="font-weight: 700; margin-bottom: 0.5rem;">Asisten Penentu Uji Statistik (Pilih Kasus Kamu):</div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.6rem; margin-bottom: 0.75rem;">
-        <div>
-          <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.2rem;">1. Jenis Variabel:</label>
-          <select id="b2-dec-var" class="styled-select" onchange="updateDecisionHelper()" style="width: 100%; padding: 0.45rem;">
-            <option value="cat_num">Kategorik vs Numerik (Beda Mean)</option>
-            <option value="num_num">Numerik vs Numerik (Hubungan/Prediksi)</option>
-            <option value="cat_cat">Kategorik vs Kategorik (Tabel Silang)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.2rem;">2. Jumlah & Sifat Kelompok:</label>
-          <select id="b2-dec-group" class="styled-select" onchange="updateDecisionHelper()" style="width: 100%; padding: 0.45rem;">
-            <option value="1">1 Kelompok vs Standar Populasi</option>
-            <option value="2_paired">2 Kelompok Berpasangan (Pre-Post)</option>
-            <option value="2_indep">2 Kelompok Bebas (Independen)</option>
-            <option value="3plus">3 Kelompok atau Lebih (k &ge; 3)</option>
-          </select>
-        </div>
-        <div>
-          <label style="font-size: 0.8rem; font-weight: 600; display: block; margin-bottom: 0.2rem;">3. Distribusi Data:</label>
-          <select id="b2-dec-normal" class="styled-select" onchange="updateDecisionHelper()" style="width: 100%; padding: 0.45rem;">
-            <option value="yes">Normal (Parametrik)</option>
-            <option value="no">Tidak Normal (Non-Parametrik)</option>
-          </select>
-        </div>
+  // Sisipkan Tabel Peta Jalan Praktis (sekali lirik langsung paham)
+  if (materiSection && !document.getElementById("b2-roadmap-box")) {
+    const roadmapDiv = document.createElement("div");
+    roadmapDiv.id = "b2-roadmap-box";
+    roadmapDiv.style.cssText = "margin-bottom: 1.25rem;";
+    roadmapDiv.innerHTML = `
+      <div class="info-box" style="margin-bottom: 0.75rem; border-left: 4px solid var(--primary-color, #4f46e5);">
+        <strong>Peta Jalan Belajar: Masalah di Soal Seperti Apa Pakai Rumus Mana?</strong>
+        <div style="font-size: 0.86rem; margin-top: 0.2rem;">Cocokkan bentuk soal ujianmu di tabel ini, lalu klik tombol materinya untuk melihat rumus & cara hitung:</div>
       </div>
-      <div id="b2-dec-result" style="padding: 0.65rem; border-radius: 8px; background: rgba(79, 70, 229, 0.08);"></div>
+      <div class="table-responsive">
+        <table class="styled-table" style="font-size: 0.86rem; margin-bottom: 0;">
+          <thead>
+            <tr>
+              <th>Ciri Soal Ujian</th>
+              <th>Contoh Kasus Nyata</th>
+              <th>Uji yang Dipakai</th>
+              <th>Materi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Memperkirakan <strong>rentang nilai populasi</strong> dari sampel</td>
+              <td>Estimasi rata-rata berat badan populasi PJK pada CI 95%</td>
+              <td><strong>Estimasi Interval (Z / t)</strong></td>
+              <td><button type="button" class="pill-btn" style="padding: 0.2rem 0.55rem; font-size: 0.78rem;" onclick="jumpToMateriTM('tm8')">TM 8</button></td>
+            </tr>
+            <tr>
+              <td>Membandingkan <strong>1 kelompok</strong> dengan <strong>angka standar</strong></td>
+              <td>Kolesterol 36 pasien hipertensi vs batas normal 190 mg/dL</td>
+              <td><strong>Uji Z / Uji t 1 Sampel</strong></td>
+              <td><button type="button" class="pill-btn" style="padding: 0.2rem 0.55rem; font-size: 0.78rem;" onclick="jumpToMateriTM('tm9')">TM 9</button></td>
+            </tr>
+            <tr>
+              <td>Membandingkan rata-rata <strong>2 kelompok</strong> (Pre-Post atau 2 Grup)</td>
+              <td>Hb sebelum vs sesudah tablet Fe; atau Pasien Jantung vs Kanker</td>
+              <td><strong>Uji t Dependen / Independen</strong><br><em>(Tidak normal &rarr; Wilcoxon / Mann-Whitney)</em></td>
+              <td><button type="button" class="pill-btn" style="padding: 0.2rem 0.55rem; font-size: 0.78rem;" onclick="jumpToMateriTM('tm10')">TM 10</button></td>
+            </tr>
+            <tr>
+              <td>Membandingkan rata-rata <strong>3 kelompok atau lebih</strong></td>
+              <td>Perbandingan efektivitas 4 jenis obat sakit kepala (A, B, C, D)</td>
+              <td><strong>ANOVA One-Way</strong><br><em>(Tidak normal &rarr; Kruskal-Wallis)</em></td>
+              <td><button type="button" class="pill-btn" style="padding: 0.2rem 0.55rem; font-size: 0.78rem;" onclick="jumpToMateriTM('tm11')">TM 11</button></td>
+            </tr>
+            <tr>
+              <td>Hubungan & prediksi antara <strong>2 variabel angka</strong></td>
+              <td>Jumlah kunjungan pasien (X) terhadap pemakaian obat (Y)</td>
+              <td><strong>Korelasi Pearson & Regresi</strong><br><em>(Tidak normal &rarr; Spearman)</em></td>
+              <td><button type="button" class="pill-btn" style="padding: 0.2rem 0.55rem; font-size: 0.78rem;" onclick="jumpToMateriTM('tm12')">TM 12</button></td>
+            </tr>
+            <tr>
+              <td>Hubungan antara <strong>2 variabel kategori</strong> (tabel silang)</td>
+              <td>Tingkat pendidikan (Rendah/Sedang/Tinggi) vs Anemia (Ya/Tidak)</td>
+              <td><strong>Uji Kai Kuadrat (\\(\\chi^2\\))</strong><br><em>(Jika sel E &lt; 5 &rarr; Fisher Exact)</em></td>
+              <td><button type="button" class="pill-btn" style="padding: 0.2rem 0.55rem; font-size: 0.78rem;" onclick="jumpToMateriTM('tm13')">TM 13</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     `;
-    materiSection.insertBefore(helperDiv, materiSection.firstChild);
-    updateDecisionHelper();
+    materiSection.insertBefore(roadmapDiv, materiSection.firstChild);
+    renderMathJaxB2(roadmapDiv);
   }
 
   if (btnEl) {
@@ -709,7 +705,7 @@ function renderBiostat2Result() {
 
   b2UserAnswers.forEach((ans, idx) => {
     const q = b2QuizData[idx];
-    const tmPrefix = q.topic.split(" - ")[0]; // Misal: "TM 8", "TM 9", dst.
+    const tmPrefix = q.topic.split(" - ")[0];
     if (!topicStats[tmPrefix]) topicStats[tmPrefix] = { correct: 0, total: 0 };
     topicStats[tmPrefix].total++;
 
@@ -722,7 +718,6 @@ function renderBiostat2Result() {
   const percentage = Math.round((correctCount / b2QuizData.length) * 100);
   if (finalScoreVal) finalScoreVal.textContent = percentage;
 
-  // Buat ringkasan penguasaan per pertemuan (TM 8 - TM 13)
   const tmOrder = ["TM 8", "TM 9", "TM 10", "TM 11", "TM 12", "TM 13"];
   let breakdownHTML = `<p style="margin-bottom: 0.8rem;">Kamu berhasil menjawab <strong>${correctCount} dari ${b2QuizData.length} soal</strong> dengan benar.</p>`;
   breakdownHTML += `<div style="text-align: left; max-width: 460px; margin: 0 auto 1.25rem auto; padding: 0.9rem; border-radius: 10px; border: 1px solid var(--border-color);">`;
