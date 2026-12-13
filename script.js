@@ -273,41 +273,36 @@ window.addEventListener('click', () => {
     if (dropdown && dropdown.classList.contains('show')) {
         dropdown.classList.remove('show');
     }
+});
 
 // ==========================================
 // NAVIGASI TAB UTAMA & MENU MOBILE
 // ==========================================
 function switchMainTab(tabName) {
-    // 1. Sembunyikan semua section tab
     document.querySelectorAll('.tab-content').forEach(section => {
         section.classList.remove('active');
     });
 
-    // 2. Hapus status active di semua tombol navigasi & dropdown
     document.querySelectorAll('.nav-btn, .dropdown-item').forEach(btn => {
         btn.classList.remove('active');
     });
 
-    // 3. Tampilkan tab yang dipilih
     const targetSection = document.getElementById('tab-' + tabName);
     if (targetSection) {
         targetSection.classList.add('active');
     }
 
-    // 4. Tandai tombol yang aktif
     const activeBtn = document.getElementById('btn-' + tabName);
     if (activeBtn) {
         activeBtn.classList.add('active');
     }
 
-    // 5. Tutup dropdown & menu mobile setelah klik
     const dropdown = document.getElementById('toolsDropdown');
     if (dropdown) dropdown.classList.remove('show');
 
     const navLinks = document.getElementById('navLinks');
     if (navLinks) navLinks.classList.remove('show');
 
-    // 6. Inisialisasi khusus jika masuk tab tertentu
     if (tabName === 'kalkulator' && typeof calculateZ === 'function') {
         calculateZ();
     } else if (tabName === 'uts' && typeof showQuiz === 'function') {
@@ -325,4 +320,3 @@ function toggleNavMenu() {
         navLinks.classList.toggle('show');
     }
 }
-});
