@@ -47,6 +47,7 @@
                         <button class="dropdown-item" id="btn-epidemiologi" onclick="switchMainTab('epidemiologi')">Epidemiologi</button>
                         <button class="dropdown-item" id="btn-dinamika" onclick="switchMainTab('dinamika')">Dinamika Kelompok</button>
                         <button class="dropdown-item" id="btn-ergonomi" onclick="switchMainTab('ergonomi')">Ergonomi & Lingkungan Kerja</button>
+                        <button class="dropdown-item" id="btn-ergonomi_lanjut" onclick="switchMainTab('ergonomi_lanjut')">Ergonomi Lanjut (TM 9–13)</button>
                         <button class="dropdown-item" id="btn-gizi" onclick="switchMainTab('gizi')">Gizi Kesmas</button>
                         <button class="dropdown-item" id="btn-daskespro" onclick="switchMainTab('daskespro')">Dasar Kespro</button>
                         <button class="dropdown-item" id="btn-kespro" onclick="switchMainTab('kespro')">Kespro Lanjut (TM 9–14)</button>
@@ -125,6 +126,15 @@
                     <h3>Ergonomi & Lingkungan Kerja</h3>
                     <p>40 bank soal kuis seputar higiene industri, faktor bahaya K3, budaya 5R, dan investigasi lingkungan.</p>
                     <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
+
+                <div class="feature-card" onclick="switchMainTab('ergonomi_lanjut')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Ergonomi Lanjut (TM 9–13)</h3>
+                    <p>Ringkasan &amp; 40 bank soal CBT faktor manusia/sarpras, fisik, kimia, biologi, ergonomi, dan antropometri.</p>
+                    <span class="card-link">Mulai Belajar &rarr;</span>
                 </div>
 
                 <div class="feature-card" onclick="switchMainTab('gizi')">
@@ -402,6 +412,77 @@
             </div>
         </section>
 
+        <!-- 6B. ERGONOMI LANJUT (TM 9 - TM 13) -->
+        <section id="tab-ergonomi_lanjut" class="tab-content">
+            <div class="page-title">
+                <h2>Ergonomi Lanjut &amp; Lingkungan Kerja (TM 9–13)</h2>
+                <p>Ringkasan materi dan bank soal CBT faktor manusia/sarpras, fisik, kimia, biologi, ergonomi, dan antropometri.</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button type="button" class="pill-btn active" id="btn-el-mode-materi" onclick="switchErgonomiLanjutMode('materi')">1. Ringkasan Materi</button>
+                    <button type="button" class="pill-btn" id="btn-el-mode-kuis" onclick="switchErgonomiLanjutMode('kuis')">2. Bank Soal CBT (40 Soal)</button>
+                </div>
+
+                <div id="el-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="el-topik-pills">
+                        <button type="button" class="pill-btn active" onclick="showErgonomiLanjutMateri('manusia_sarpras', this)">Manusia &amp; Sarpras</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('fisik', this)">Fisik</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('kimia', this)">Kimia</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('biologi', this)">Biologi</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('ergonomi', this)">Ergonomi</button>
+                    </div>
+                    <div id="el-materi-display" class="uts-container-box"></div>
+                </div>
+
+                <div id="el-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-el" class="start-banner">
+                        <h3>Simulasi Soal Ergonomi Lanjut (TM 9–13)</h3>
+                        <p>40 soal pilihan ganda acak dengan navigasi nomor, pembahasan, dan rekap per topik.</p>
+                        <button type="button" class="btn-primary" onclick="startErgonomiLanjutQuiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-el" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-el" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-el" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-el">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-el" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-el">1</strong> dari <strong id="quiz-total-num-el">40</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-el" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-el" class="options-container"></div>
+                            <div id="quiz-feedback-el" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-el" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-el" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-el" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-el" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-el" class="score-detail"></p>
+                        <button id="quiz-restart-btn-el" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 7. GIZI KESEHATAN MASYARAKAT -->
         <section id="tab-gizi" class="tab-content">
             <div class="page-title">
@@ -569,7 +650,6 @@
                     <button class="pill-btn" id="btn-b2-mode-kuis" onclick="switchBiostat2Mode('kuis')">2. Latihan Soal PPT (20 Soal)</button>
                 </div>
 
-                <!-- SUB-TAB A: MATERI & RUMUS -->
                 <div id="b2-materi-section" style="margin-top: 1rem;">
                     <div class="pill-tabs" id="b2-tm-pills">
                         <button class="pill-btn active" onclick="showBiostat2Materi('tm8', this)">TM 8: Pendugaan Z</button>
@@ -582,7 +662,6 @@
                     <div id="b2-materi-display" class="uts-container-box" style="margin-top: 1rem;"></div>
                 </div>
 
-                <!-- SUB-TAB B: KUIS CBT LATSOL PPT -->
                 <div id="b2-kuis-section" class="hidden" style="margin-top: 1rem;">
                     <div id="quiz-start-screen-biostat2" class="start-banner">
                         <h3>Simulasi Latsol PPT (TM 8 – TM 13)</h3>
@@ -715,6 +794,7 @@
     <script src="epidemiologi.js"></script>
     <script src="dinamika.js"></script>
     <script src="ergonomi.js"></script>
+    <script src="ergonomi_lanjut.js"></script>
     <script src="gizi.js"></script>
     <script src="daskespro.js"></script>
     <script src="kespro.js"></script>
