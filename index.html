@@ -1,605 +1,830 @@
-// ==========================================
-// MODUL GIZI KESMAS LANJUT (40 SOAL + MATERI)
-// Nama file: gizi_kesmas_lanjut.js (aman dari gizi.js lama)
-// ==========================================
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ratrakit - Interactive Web Tools & Modular Suites</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%234f46e5'/><text x='32' y='46' font-family='sans-serif' font-size='42' font-weight='800' fill='%23ffffff' text-anchor='middle'>R</text></svg>">
+    <link rel="stylesheet" href="style.css">
 
-const GIZI_LANJUT_MATERI = {
-    mikro: {
-        title: "Gizi Mikro (TM 9)",
-        points: [
-            "Vitamin larut lemak (A, D, E, K) & larut air (B kompleks, C); mineral makro & trace elements (<100 mg/hari: Fe, yodium, zinc, selenium).",
-            "Prevalensi anemia kesmas: ≤4,9% normal; 5,0–19,9% ringan; 20,0–39,9% sedang; ≥40,0% berat.",
-            "Aturan TTD: ibu hamil minimal 90 tablet; WUS/remaja 12–13 tablet/bulan.",
-            "Enhancer Fe: Vitamin C, vitamin A/folat, protein. Inhibitor Fe: fitat, oksalat, tanin.",
-            "KVA klinis: xerophthalmia (bintik Bitot, xerosis kornea, ulkus, keratomalasia); subklinis: serum retinol <20 µg/dL."
-        ]
-    },
-    kurang_makro: {
-        title: "Kekurangan Gizi Makro (TM 11)",
-        points: [
-            "Indeks: BB/U (underweight), BB/PB atau BB/TB (wasting), PB/U atau TB/U (stunting), LiLA <23,5 cm (risiko KEK).",
-            "1.000 HPK = 270 hari kehamilan + 730 hari (0–2 tahun); gangguan memicu metabolic programming / thrifty adaptation.",
-            "Stranas P3S (2025–2029): intervensi spesifik (TTD, PMT, ASI eksklusif, MP-ASI, imunisasi) & sensitif (sanitasi, air bersih, bansos).",
-            "MBG kelompok 3B (Perpres No. 115/2025): menyasar ibu hamil, ibu menyusui, dan balita."
-        ]
-    },
-    lebih_makro: {
-        title: "Kelebihan Gizi Makro (TM 12)",
-        points: [
-            "TEF: protein tertinggi (20–30%), karbohidrat (5–10%), lemak (0–3%).",
-            "IMT Pedoman Gizi Seimbang: normal 18,5–25,0; obesitas sentral lingkar perut ≥90 cm (pria) dan ≥80 cm (wanita).",
-            "Aktivitas aerobik: 150–300 menit/minggu (sedang) atau 75–150 menit (berat) + latihan otot ≥2x/minggu."
-        ]
-    },
-    infeksi: {
-        title: "Gizi & Penyakit Infeksi (TM 15)",
-        points: [
-            "Siklus dua arah: malnutrisi menurunkan imunitas; infeksi memicu anoreksia (IL-1β, IL-6, TNF-α) & malabsorpsi (atrofi vili/leaky gut).",
-            "Demam menaikkan BMR sekitar 10–13% per 1°C.",
-            "Pencegahan: primer (imunisasi, PHBS), sekunder (skrining/tata laksana), tersier (rehabilitasi gizi & cegah relaps)."
-        ]
-    },
-    degeneratif: {
-        title: "Penyakit Degeneratif & SEM (TM 13–14)",
-        points: [
-            "DM Tipe 2: Diet 3J, DSMES, dukungan keluarga & kader.",
-            "PJK: pola Mediterania, Posbindu PTM, PRB.",
-            "Stroke & Hipertensi: pola DASH (batasi natrium, naikkan kalium), kontrol rutin.",
-            "Dislipidemia & MASLD: CKG, pemantauan lipid/hati (steatosis ≥5%), penurunan BB bertahap.",
-            "Osteoporosis: kalsium 1.000–1.200 mg, vitamin D, protein memadai, latihan beban."
-        ]
-    }
-};
+    <!-- MathJax tanpa Polyfill eksternal -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
 
-const GIZI_LANJUT_BANK = [
-    // ==================== GIZI MIKRO (1–8) ====================
-    {
-        topic: "Gizi Mikro",
-        q: "Ambang batas prevalensi anemia pada populasi yang dikategorikan sebagai masalah kesehatan masyarakat berat adalah...",
-        options: ["≤ 4,9%", "5,0–19,9%", "20,0–39,9%", "≥ 40,0%"],
-        answer: 3,
-        explanation: "Prevalensi anemia ≥40,0% termasuk kategori berat; ≤4,9% normal, 5,0–19,9% ringan, dan 20,0–39,9% sedang."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Aturan minimal konsumsi Tablet Tambah Darah (TTD) bagi ibu hamil selama kehamilan adalah...",
-        options: ["30 tablet", "60 tablet", "90 tablet", "120 tablet"],
-        answer: 2,
-        explanation: "Ibu hamil dianjurkan minimal 90 tablet TTD; WUS/remaja 12–13 tablet/bulan."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Senyawa yang bertindak sebagai inhibitor penyerapan zat besi non-heme antara lain...",
-        options: ["Vitamin C dan folat", "Fitat, oksalat, dan tanin", "Asam askorbat dan protein hewani", "Retinol dan beta-karoten"],
-        answer: 1,
-        explanation: "Fitat, oksalat, dan tanin menghambat absorpsi Fe; vitamin C, vitamin A/folat, dan protein adalah enhancer."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Manifestasi klinis Kekurangan Vitamin A (KVA) pada mata yang disebut xerophthalmia mencakup...",
-        options: ["Katarak senilis", "Bintik Bitot dan keratomalasia", "Glaukoma akut", "Ablasio retina"],
-        answer: 1,
-        explanation: "Spektrum klinis KVA meliputi xerosis konjungtiva, bintik Bitot, xerosis kornea, ulkus, dan keratomalasia."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Kebutuhan yodium harian pada orang dewasa umumnya berada di kisaran...",
-        options: ["50 mcg", "150 mcg", "500 mcg", "1.000 mcg"],
-        answer: 1,
-        explanation: "Dewasa sekitar 150 mcg/hari; meningkat pada kehamilan (220–250 mcg) dan menyusui (250–290 mcg)."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Kelompok vitamin berikut yang tergolong larut lemak adalah...",
-        options: ["B1, B2, B6, C", "A, D, E, K", "C, Folat, B12, Niasin", "B3, B5, Biotin, K"],
-        answer: 1,
-        explanation: "Vitamin larut lemak adalah A, D, E, dan K; vitamin B kompleks dan C larut air."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Batas kadar serum retinol yang umumnya menandakan defisiensi vitamin A subklinis adalah...",
-        options: ["< 20 µg/dL", "< 50 µg/dL", "< 80 µg/dL", "< 100 µg/dL"],
-        answer: 0,
-        explanation: "Serum retinol <20 µg/dL digunakan sebagai indikator biokimia KVA subklinis."
-    },
-    {
-        topic: "Gizi Mikro",
-        q: "Contoh strategi fortifikasi pangan berbasis populasi untuk pencegahan GAKY adalah...",
-        options: ["Suplementasi zinc 10 hari", "Garam beryodium sesuai SNI", "Pemberian kapsul biru saja", "Diet bebas natrium"],
-        answer: 1,
-        explanation: "Fortifikasi garam beryodium berstandar SNI merupakan intervensi jangka panjang pencegahan GAKY."
-    },
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-nav">
+        <div class="nav-container">
+            <div class="brand" onclick="switchMainTab('home')">
+                <span class="brand-logo">R</span>
+                <span class="brand-name">Ratrakit</span>
+                <span class="brand-tag">v2.0</span>
+            </div>
 
-    // ==================== KEKURANGAN GIZI MAKRO (9–16) ====================
-    {
-        topic: "Kekurangan Makro",
-        q: "Ambang batas LiLA untuk mendeteksi risiko KEK pada WUS/ibu hamil adalah...",
-        options: ["< 21,0 cm", "< 23,5 cm", "< 25,0 cm", "< 27,0 cm"],
-        answer: 1,
-        explanation: "LiLA < 23,5 cm menandakan risiko Kurang Energi Kronik (KEK)."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Periode 1.000 Hari Pertama Kehidupan (HPK) terdiri dari...",
-        options: [
-            "180 hari hamil + 540 hari anak",
-            "270 hari kehamilan + 730 hari (0–2 tahun)",
-            "300 hari hamil + 700 hari (0–3 tahun)",
-            "270 hari kehamilan + 365 hari (0–1 tahun)"
-        ],
-        answer: 1,
-        explanation: "1.000 HPK mencakup 270 hari kehamilan dan 730 hari pertama kehidupan (0–2 tahun)."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Istilah wasting pada pemantauan pertumbuhan balita mengacu pada indeks antropometri...",
-        options: ["BB/U", "PB/U atau TB/U", "BB/PB atau BB/TB", "LiLA/U"],
-        answer: 2,
-        explanation: "Wasting dinilai dari BB/PB atau BB/TB; stunting dari PB/U atau TB/U; underweight dari BB/U."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Fenomena metabolic programming / thrifty adaptation akibat kekurangan gizi di 1.000 HPK dapat meningkatkan risiko...",
-        options: [
-            "Penurunan kadar kolesterol total selamanya",
-            "Obesitas dan PTM saat dewasa",
-            "Kekebalan permanen terhadap infeksi",
-            "Peningkatan kepadatan tulang"
-        ],
-        answer: 1,
-        explanation: "Adaptasi hemat energi pada awal kehidupan meningkatkan kerentanan terhadap obesitas dan PTM saat dewasa."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Dalam Stranas P3S (2025–2029), program sanitasi, air bersih, dan bansos/PKH termasuk kategori...",
-        options: ["Intervensi spesifik", "Intervensi sensitif", "Tata laksana klinis akut", "Surveilans laboratorium"],
-        answer: 1,
-        explanation: "Intervensi sensitif menyasar determinan tidak langsung seperti sanitasi, air bersih, dan perlindungan sosial."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Indeks antropometri yang paling menggambarkan status gizi kronis (pendek/stunting) pada anak adalah...",
-        options: ["BB/U", "PB/U atau TB/U", "BB/TB", "IMT/U"],
-        answer: 1,
-        explanation: "PB/U atau TB/U digunakan untuk mendeteksi stunting (gangguan pertumbuhan linear jangka panjang)."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Intervensi spesifik percepatan penurunan stunting yang dilakukan di sektor kesehatan antara lain...",
-        options: [
-            "Pembangunan jalan tol antarprovinsi",
-            "TTD, PMT, ASI eksklusif, MP-ASI, dan imunisasi",
-            "Subsidi bahan bakar industri",
-            "Pajak barang mewah"
-        ],
-        answer: 1,
-        explanation: "Intervensi spesifik menyasar langsung penyebab masalah gizi pada 1.000 HPK."
-    },
-    {
-        topic: "Kekurangan Makro",
-        q: "Pada kerangka MBG untuk kelompok 3B (Perpres No. 115/2025), sasaran yang dimaksud adalah...",
-        options: [
-            "Bumil, busui, dan balita",
-            "Bumil, lansia, dan pekerja pabrik",
-            "Bayi, remaja, dan atlet",
-            "Balita, pelajar SMA, dan mahasiswa"
-        ],
-        answer: 0,
-        explanation: "Kelompok 3B merujuk pada ibu hamil, ibu menyusui, dan balita."
-    },
+            <button class="menu-toggle" onclick="toggleNavMenu()" aria-label="Toggle Menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
 
-    // ==================== KELEBIHAN GIZI MAKRO (17–24) ====================
-    {
-        topic: "Kelebihan Makro",
-        q: "Komponen zat gizi makro dengan Thermic Effect of Food (TEF) tertinggi adalah...",
-        options: ["Karbohidrat (5–10%)", "Lemak (0–3%)", "Protein (20–30%)", "Serat larut air"],
-        answer: 2,
-        explanation: "Protein memiliki TEF tertinggi (20–30%), disusul karbohidrat (5–10%) dan lemak (0–3%)."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Berdasarkan Pedoman Gizi Seimbang, rentang IMT normal untuk dewasa adalah...",
-        options: ["17,0–22,9", "18,5–25,0", "20,0–27,0", "22,0–29,9"],
-        answer: 1,
-        explanation: "IMT normal berada pada rentang 18,5–25,0."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Ambang batas lingkar perut yang menandakan obesitas sentral di Indonesia adalah...",
-        options: [
-            "≥ 80 cm (pria) dan ≥ 70 cm (wanita)",
-            "≥ 90 cm (pria) dan ≥ 80 cm (wanita)",
-            "≥ 100 cm (pria) dan ≥ 88 cm (wanita)",
-            "≥ 85 cm (pria) dan ≥ 85 cm (wanita)"
-        ],
-        answer: 1,
-        explanation: "Obesitas sentral ditandai lingkar perut ≥90 cm pada pria dan ≥80 cm pada wanita."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Anjuran aktivitas fisik aerobik intensitas sedang untuk pencegahan/pengelolaan kelebihan berat badan adalah...",
-        options: ["30–60 menit/minggu", "150–300 menit/minggu", "400–500 menit/minggu", "Peregangan 10 menit/hari"],
-        answer: 1,
-        explanation: "Anjuran aerobik intensitas sedang adalah 150–300 menit/minggu (atau 75–150 menit berat) + latihan otot ≥2x/minggu."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Dampak kelebihan gizi makro pada sistem reproduksi perempuan yang sering dibahas antara lain...",
-        options: ["PCOS dan gangguan ovulasi", "Hipoplasia tiroid bawaan", "Defisiensi faktor koagulasi VIII", "Osteomalasia kongenital"],
-        answer: 0,
-        explanation: "Resistensi insulin dan kelebihan adipositas berkaitan dengan PCOS serta gangguan ovulasi."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Kondisi dasar terjadinya kenaikan berat badan jangka panjang akibat kelebihan energi adalah...",
-        options: ["Negative energy balance", "Positive energy balance", "Zero nitrogen balance", "Hipoglikemia reaktif"],
-        answer: 1,
-        explanation: "Kelebihan asupan energi dibanding pengeluaran jangka panjang menghasilkan positive energy balance."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Frekuensi minimal latihan penguatan otot yang dianjurkan per minggu adalah...",
-        options: ["1 kali", "≥ 2 kali", "Setiap 2 minggu", "Tidak dianjurkan jika IMT > 25"],
-        answer: 1,
-        explanation: "Latihan penguatan otot dianjurkan minimal 2 kali per minggu."
-    },
-    {
-        topic: "Kelebihan Makro",
-        q: "Contoh intervensi kelebihan gizi makro di tingkat negara/kebijakan publik adalah...",
-        options: [
-            "Self-monitoring buku harian makan",
-            "Pelabelan gizi, keterjangkauan pangan sehat, dan RTH/jalur pejalan kaki",
-            "Konseling individu di rumah",
-            "Pengukuran LiLA kader"
-        ],
-        answer: 1,
-        explanation: "Intervensi struktural membentuk lingkungan pangan dan ruang gerak yang mendukung perilaku sehat."
-    },
+            <nav class="nav-links" id="navLinks">
+                <button class="nav-btn active" id="btn-home" onclick="switchMainTab('home')">Beranda</button>
 
-    // ==================== GIZI & PENYAKIT INFEKSI (25–32) ====================
-    {
-        topic: "Infeksi",
-        q: "Kenaikan BMR akibat demam pada infeksi diperkirakan sekitar...",
-        options: ["1–2% per 1°C", "10–13% per 1°C", "25–30% per 1°C", "Tidak mengalami perubahan"],
-        answer: 1,
-        explanation: "Demam meningkatkan BMR sekitar 10–13% per kenaikan 1°C."
-    },
-    {
-        topic: "Infeksi",
-        q: "Sitokin proinflamasi seperti IL-1β, IL-6, dan TNF-α saat infeksi berperan memicu...",
-        options: ["Hiperfagia ekstrem", "Anoreksia / penurunan nafsu makan", "Peningkatan absorpsi zat besi usus", "Penurunan katabolisme protein"],
-        answer: 1,
-        explanation: "Sitokin proinflamasi menekan nafsu makan (anoreksia) dan mempercepat katabolisme."
-    },
-    {
-        topic: "Infeksi",
-        q: "Mengapa karbohidrat dan lemak tetap penting dalam manajemen gizi penyakit infeksi?",
-        options: [
-            "Menggantikan fungsi antibodi",
-            "Sumber energi agar protein tubuh tidak dipecah berlebih (protein-sparing)",
-            "Menghentikan replikasi virus secara langsung",
-            "Menurunkan suhu tubuh tanpa antipiretik"
-        ],
-        answer: 1,
-        explanation: "Ketersediaan energi non-protein membantu efek protein-sparing sehingga massa otot/protein fungsional terjaga."
-    },
-    {
-        topic: "Infeksi",
-        q: "Contoh upaya pencegahan tersier pada gizi & penyakit infeksi adalah...",
-        options: [
-            "Imunisasi dasar lengkap",
-            "Edukasi cuci tangan pakai sabun",
-            "Rehabilitasi gizi untuk mencegah komplikasi dan kekambuhan",
-            "Penyediaan air bersih desa"
-        ],
-        answer: 2,
-        explanation: "Pencegahan tersier berfokus pada rehabilitasi gizi, pemulihan, dan pencegahan komplikasi/kekambuhan."
-    },
-    {
-        topic: "Infeksi",
-        q: "Perubahan mukosa usus akibat malnutrisi & infeksi berulang (leaky gut & atrofi vili) terutama berdampak pada...",
-        options: [
-            "Penurunan filtrasi glomerulus",
-            "Malabsorpsi zat gizi dan translokasi patogen",
-            "Peningkatan kapasitas paru",
-            "Hipertrofi kelenjar ludah"
-        ],
-        answer: 1,
-        explanation: "Kerusakan sawar dan vili usus menyebabkan malabsorpsi serta meningkatkan risiko translokasi patogen."
-    },
-    {
-        topic: "Infeksi",
-        q: "Perubahan hormon nafsu makan yang sering menyertai anoreksia akibat infeksi adalah...",
-        options: [
-            "Ghrelin naik dan leptin turun",
-            "Ghrelin turun dan leptin naik",
-            "Insulin turun drastis tanpa glukagon",
-            "Kortisol nol"
-        ],
-        answer: 1,
-        explanation: "Penurunan ghrelin dan peningkatan leptin/sitokin memperkuat sinyal kenyang dan menurunkan nafsu makan."
-    },
-    {
-        topic: "Infeksi",
-        q: "Mikronutrien yang berperan penting dalam integritas epitel dan fungsi imun saat infeksi antara lain...",
-        options: ["Vitamin A, C, D, zinc, dan selenium", "Natrium klorida saja", "Kalsium karbonat murni", "Vitamin K saja"],
-        answer: 0,
-        explanation: "Vitamin A, C, D, E, B6, zinc, Fe, dan selenium mendukung pertahanan imun bawaan maupun adaptif."
-    },
-    {
-        topic: "Infeksi",
-        q: "Contoh pencegahan sekunder pada gizi & penyakit infeksi adalah...",
-        options: [
-            "Skrining status gizi dan deteksi dini serta tata laksana infeksi",
-            "Imunisasi campak-rubela",
-            "Pembangunan IPAL komunal",
-            "Fisioterapi pasca-stroke"
-        ],
-        answer: 0,
-        explanation: "Pencegahan sekunder berfokus pada skrining, deteksi dini, dan penanganan tepat waktu."
-    },
+                <!-- TOMBOL TOGGLE DARK MODE (PENGGUNAAN IKON SVG) -->
+                <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleDarkMode()" title="Ubah Tema Mode" aria-label="Ubah Tema Mode">
+                    <svg id="themeIcon" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
 
-    // ==================== DEGENERATIF & SEM (33–40) ====================
-    {
-        topic: "Degeneratif",
-        q: "Prinsip pengaturan makan yang umum dipakai pada pengendalian DM Tipe 2 adalah...",
-        options: ["Diet 3J (Jumlah, Jenis, Jadwal)", "Diet tinggi natrium dan lemak jenuh", "Puasa air tanpa karbohidrat", "Pembatasan cairan <500 mL/hari"],
-        answer: 0,
-        explanation: "Diet 3J (Jumlah, Jenis, Jadwal) dipadukan dengan DSMES dan dukungan keluarga/layanan."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Pola makan yang paling ditekankan untuk menurunkan tekanan darah dan risiko stroke adalah...",
-        options: ["DASH", "Karnivora tinggi garam", "Rendah serat tinggi gula", "Tinggi lemak trans"],
-        answer: 0,
-        explanation: "DASH menekankan pembatasan natrium dan peningkatan kalium, serat, buah, serta sayur."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Pada kelompok Penyakit Jantung Koroner (PJK), pendekatan berbasis komunitas & layanan primer yang relevan adalah...",
-        options: [
-            "Pola Mediterania, Posbindu PTM, dan Program Rujuk Balik (PRB)",
-            "Suplementasi besi dosis tinggi rutin tanpa indikasi",
-            "Menghindari seluruh aktivitas fisik",
-            "Penghentian obat antihipertensi mandiri"
-        ],
-        answer: 0,
-        explanation: "Pola makan kardioprotektif (seperti Mediterania) dipadukan dengan Posbindu PTM dan PRB."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Pada dislipidemia dan MASLD, intervensi gaya hidup inti meliputi...",
-        options: [
-            "Pemantauan profil lipid/hati serta penurunan BB bertahap",
-            "Peningkatan minuman berpemanis",
-            "Menghindari pemeriksaan ulang kolesterol",
-            "Diet nol lemak esensial"
-        ],
-        answer: 0,
-        explanation: "Penurunan berat badan bertahap dan pemantauan klinis/CKG menjadi pilar utama."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Kombinasi nutrisi utama untuk mendukung kepadatan mineral tulang (BMD) pada osteoporosis adalah...",
-        options: [
-            "Kalsium (1.000–1.200 mg), Vitamin D, dan protein memadai",
-            "Natrium tinggi, kafein berlebih, dan fosfor murni",
-            "Vitamin C saja tanpa mineral",
-            "Gula sederhana dan lemak jenuh"
-        ],
-        answer: 0,
-        explanation: "Kalsium, vitamin D, dan protein adekuat dikombinasikan dengan latihan beban serta skrining risiko."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Ambang batas penumpukan lemak hati pada steatosis hepatik (MASL) umumnya didefinisikan sebagai...",
-        options: ["≥ 1%", "≥ 5% hepatosit", "≥ 25% hepatosit", "≥ 50% hepatosit"],
-        answer: 1,
-        explanation: "Steatosis hati umumnya ditandai akumulasi lemak ≥5% hepatosit."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Contoh intervensi level kebijakan/lingkungan pada pengendalian PTM (seperti GGL) adalah...",
-        options: [
-            "Pelabelan gizi, pembatasan gula/garam/lemak, dan GERMAS",
-            "Pemberian obat antibiotik profilaksis massal",
-            "Penghapusan Posyandu Lansia",
-            "Anjuran konsumsi minuman manis kemasan"
-        ],
-        answer: 0,
-        explanation: "Regulasi GGL, pelabelan, dan gerakan masyarakat memperkuat pencegahan PTM lintas sektor."
-    },
-    {
-        topic: "Degeneratif",
-        q: "Osteoporosis sekunder pada dasarnya disebabkan oleh...",
-        options: [
-            "Penuaan alami dan menopause saja",
-            "Penyakit penyerta atau obat tertentu (misalnya glukokortikoid jangka panjang)",
-            "Kelebihan kalsium makanan",
-            "Aktivitas jalan kaki rutin"
-        ],
-        answer: 1,
-        explanation: "Osteoporosis sekunder terkait kondisi medis atau terapi obat seperti glukokortikoid, sedangkan primer terkait usia/menopause."
-    }
-];
+                <!-- DROPDOWN MENU -->
+                <div class="dropdown">
+                    <button class="nav-btn dropdown-toggle" onclick="toggleDropdown(event)">
+                        Modul & Tools <span class="arrow">▾</span>
+                    </button>
+                    <div class="dropdown-menu" id="toolsDropdown">
+                        <button class="dropdown-item" id="btn-kalkulator" onclick="switchMainTab('kalkulator')">Kalkulator Z-Score</button>
+                        <button class="dropdown-item" id="btn-uts" onclick="switchMainTab('uts')">Biostatistik</button>
+                        <button class="dropdown-item" id="btn-biostat2" onclick="switchMainTab('biostat2')">Biostatistik Lanjut (TM 8–13)</button>
+                        <button class="dropdown-item" id="btn-epidemiologi" onclick="switchMainTab('epidemiologi')">Epidemiologi</button>
+                        <button class="dropdown-item" id="btn-dinamika" onclick="switchMainTab('dinamika')">Dinamika Kelompok</button>
+                        <button class="dropdown-item" id="btn-ergonomi" onclick="switchMainTab('ergonomi')">Ergonomi & Lingkungan Kerja</button>
+                        <button class="dropdown-item" id="btn-ergonomi_lanjut" onclick="switchMainTab('ergonomi_lanjut')">Ergonomi Lanjut (TM 9–13)</button>
+                        <button class="dropdown-item" id="btn-gizi" onclick="switchMainTab('gizi')">Gizi Kesmas</button>
+                        <button class="dropdown-item" id="btn-daskespro" onclick="switchMainTab('daskespro')">Dasar Kespro</button>
+                        <button class="dropdown-item" id="btn-kespro" onclick="switchMainTab('kespro')">Kespro Lanjut (TM 9–14)</button>
+                        <button class="dropdown-item" id="btn-citasi" onclick="switchMainTab('citasi')">Generator Citasi</button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
 
-let giziLanjutDeck = [];
-let giziLanjutCurrentIdx = 0;
-let giziLanjutAnswers = [];
-let giziLanjutActiveTopic = "ALL";
+    <main class="app-container">
 
-function switchGiziLanjutMode(mode) {
-    const materiSec = document.getElementById("gizi-materi-section");
-    const kuisSec = document.getElementById("gizi-kuis-section");
-    const btnMateri = document.getElementById("btn-gizi-mode-materi");
-    const btnKuis = document.getElementById("btn-gizi-mode-kuis");
+        <!-- 1. BERANDA / LANDING PAGE -->
+        <section id="tab-home" class="tab-content active">
+            <div class="hero-banner">
+                <div class="hero-badge">Interactive Web Tools Suite</div>
+                <h1>Platform Tools & Learning Space Modern</h1>
+                <p>Eksplorasi kalkulator kurva statistik real-time, modul simulasi ujian, dan bank kuis interaktif dalam satu portal.</p>
+                
+                <div class="hero-search-box">
+                    <input type="text" id="heroSearchInput" placeholder="Cari kuis, kalkulator, atau materi..." onkeyup="filterFeatures()">
+                    <button class="btn-primary btn-search" type="button" onclick="filterFeatures()">Cari</button>
+                </div>
+            </div>
 
-    if (materiSec) materiSec.classList.toggle("hidden", mode !== "materi");
-    if (kuisSec) kuisSec.classList.toggle("hidden", mode !== "kuis");
-    if (btnMateri) btnMateri.classList.toggle("active", mode === "materi");
-    if (btnKuis) btnKuis.classList.toggle("active", mode === "kuis");
+            <div class="features-grid">
+                <div class="feature-card" onclick="switchMainTab('kalkulator')">
+                    <div class="feature-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+                    </div>
+                    <h3>Kalkulator & Kurva Z-Score</h3>
+                    <p>Hitung probabilitas distribusi normal standar dan lihat arsir area kurva secara otomatis via HTML5 Canvas.</p>
+                    <span class="card-link">Buka Tools &rarr;</span>
+                </div>
 
-    if (mode === "materi") showGiziLanjutMateri("mikro");
-}
+                <div class="feature-card" onclick="switchMainTab('uts')">
+                    <div class="feature-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <h3>Biostatistik</h3>
+                    <p>Simulasi pembahasan soal Poisson, Binomial, dan Normal dengan perenderan rumus MathJax yang presisi.</p>
+                    <span class="card-link">Lihat Pembahasan &rarr;</span>
+                </div>
 
-function showGiziLanjutMateri(key, btnEl) {
-    const data = GIZI_LANJUT_MATERI[key] || GIZI_LANJUT_MATERI.mikro;
-    const display = document.getElementById("gizi-materi-display");
-    if (!display) return;
+                <div class="feature-card" onclick="switchMainTab('biostat2')">
+                    <div class="feature-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    </div>
+                    <h3>Biostatistik Lanjut (TM 8–13)</h3>
+                    <p>Rangkuman rumus Uji Z, t, ANOVA, Kruskal-Wallis, Korelasi, Regresi, Kai Kuadrat, dan 20 bank soal latsol PPT.</p>
+                    <span class="card-link">Mulai Belajar &rarr;</span>
+                </div>
 
-    if (btnEl) {
-        document.querySelectorAll("#gizi-topik-pills .pill-btn").forEach(b => b.classList.remove("active"));
-        btnEl.classList.add("active");
-    }
+                <div class="feature-card" onclick="switchMainTab('epidemiologi')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    </div>
+                    <h3>Epidemiologi Penyakit Menular</h3>
+                    <p>40 bank soal kuis pilihan ganda teracak dengan navigasi CBT, feedback jawaban, dan visualisasi skor.</p>
+                    <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
 
-    display.innerHTML = `
-        <h3>${data.title}</h3>
-        <ul>${data.points.map(p => `<li>${p}</li>`).join("")}</ul>
-    `;
-}
+                <div class="feature-card" onclick="switchMainTab('dinamika')">
+                    <div class="feature-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Dinamika Kelompok Kesmas</h3>
+                    <p>30 bank soal seputar pembentukan kelompok, team building, komunikasi transaksional, dan Johari Window.</p>
+                    <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
 
-function startGiziLanjutQuiz() {
-    const topicSelect = document.getElementById("giziTopicFilter");
-    giziLanjutActiveTopic = topicSelect ? topicSelect.value : "ALL";
+                <div class="feature-card" onclick="switchMainTab('ergonomi')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h3>Ergonomi & Lingkungan Kerja</h3>
+                    <p>40 bank soal kuis seputar higiene industri, faktor bahaya K3, budaya 5R, dan investigasi lingkungan.</p>
+                    <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
 
-    const filtered = giziLanjutActiveTopic === "ALL"
-        ? [...GIZI_LANJUT_BANK]
-        : GIZI_LANJUT_BANK.filter(item => item.topic === giziLanjutActiveTopic);
+                <div class="feature-card" onclick="switchMainTab('ergonomi_lanjut')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Ergonomi Lanjut (TM 9–13)</h3>
+                    <p>Ringkasan &amp; 40 bank soal CBT faktor manusia/sarpras, fisik, kimia, biologi, ergonomi, dan antropometri.</p>
+                    <span class="card-link">Mulai Belajar &rarr;</span>
+                </div>
 
-    giziLanjutDeck = filtered.sort(() => Math.random() - 0.5);
-    giziLanjutCurrentIdx = 0;
-    giziLanjutAnswers = new Array(giziLanjutDeck.length).fill(null);
+                <div class="feature-card" onclick="switchMainTab('gizi')">
+                    <div class="feature-icon icon-purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Gizi Kesehatan Masyarakat</h3>
+                    <p>Ringkasan materi &amp; 40 bank soal CBT gizi mikro, makro, infeksi, dan degeneratif/SEM.</p>
+                    <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
 
-    document.getElementById("quiz-start-screen-gizi").classList.add("hidden");
-    document.getElementById("quiz-result-card-gizi").classList.add("hidden");
-    document.getElementById("quiz-main-container-gizi").classList.remove("hidden");
+                <div class="feature-card" onclick="switchMainTab('daskespro')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.72-8.72 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h3>Dasar Kesehatan Reproduksi</h3>
+                    <p>40 bank soal kuis seputar PKPR, KB, Safe Motherhood, ANC terpadu, dan kesehatan reproduksi remaja.</p>
+                    <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
 
-    renderGiziLanjutPalette();
-    renderGiziLanjutQuestion();
-}
+                <div class="feature-card" onclick="switchMainTab('kespro')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-4.35-9-8.5C.6 9.2 2.4 4.5 7 4.5c2.1 0 3.7 1.1 5 2.7 1.3-1.6 2.9-2.7 5-2.7 4.6 0 6.4 4.7 4 8-3 4.15-9 8.5-9 8.5z"/></svg>
+                    </div>
+                    <h3>Kespro Lanjut &amp; Siklus Hidup</h3>
+                    <p>Ringkasan &amp; 40 bank soal CBT persalinan, nifas, Buku KIA 2024, SDIDTK, ASI eksklusif, dan lansia.</p>
+                    <span class="card-link">Mulai Belajar &rarr;</span>
+                </div>
 
-function renderGiziLanjutPalette() {
-    const palette = document.getElementById("quiz-number-palette-gizi");
-    if (!palette) return;
-    palette.innerHTML = "";
+                <div class="feature-card" onclick="switchMainTab('citasi')">
+                    <div class="feature-icon icon-blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 10h6"/><path d="M9 14h4"/></svg>
+                    </div>
+                    <h3>Generator Citasi</h3>
+                    <p>Format daftar pustaka otomatis APA 7th Edition dan Vancouver untuk laporan atau tugas kuliah.</p>
+                    <span class="card-link">Buat Citasi &rarr;</span>
+                </div>
+            </div>
+        </section>
 
-    giziLanjutDeck.forEach((item, i) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "palette-btn";
-        btn.textContent = i + 1;
+        <!-- 2. KALKULATOR Z-SCORE -->
+        <section id="tab-kalkulator" class="tab-content">
+            <div class="page-title">
+                <h2>Kalkulator & Visualisasi Kurva Z-Score</h2>
+                <p>Masukkan nilai Z-score untuk menghitung probabilitas dan melihat arsir kurva secara otomatis.</p>
+            </div>
 
-        if (i === giziLanjutCurrentIdx) btn.classList.add("active");
-        if (giziLanjutAnswers[i] !== null) {
-            btn.classList.add(giziLanjutAnswers[i] === item.answer ? "correct" : "wrong");
-        }
+            <div class="card">
+                <div class="curve-legend">
+                    <p style="margin: 0;">
+                        <strong>Cara Membaca Kurva:</strong> 
+                        <span class="badge-emerald">■ Area Berwarna</span> melambangkan <strong>Area Kiri P(Z &lt; z)</strong>. 
+                        <span class="badge-slate">□ Area Putih</span> melambangkan <strong>Area Kanan P(Z &gt; z)</strong>.
+                    </p>
+                </div>
 
-        btn.onclick = () => {
-            giziLanjutCurrentIdx = i;
-            renderGiziLanjutPalette();
-            renderGiziLanjutQuestion();
-        };
-        palette.appendChild(btn);
-    });
-}
+                <div class="calculator-layout">
+                    <div class="input-section">
+                        <div class="input-group">
+                            <label for="zInput">Nilai Z-score:</label>
+                            <input type="number" id="zInput" step="0.01" value="1.96" placeholder="Contoh: 1.96">
+                        </div>
+                        <button onclick="calculateZ()" class="btn-primary" style="width: 100%;">Hitung & Gambar Kurva</button>
 
-function renderGiziLanjutQuestion() {
-    const item = giziLanjutDeck[giziLanjutCurrentIdx];
-    if (!item) return;
+                        <div id="zResult" class="result-box">
+                            <h3>Hasil Perhitungan:</h3>
+                            <ul>
+                                <li><strong>Nilai Z:</strong> <span id="outZ">1.96</span></li>
+                                <li><strong>Luas Area Kiri P(Z &lt; z):</strong> <span id="outProbLeft">-</span></li>
+                                <li><strong>Luas Area Kanan P(Z &gt; z):</strong> <span id="outProbRight">-</span></li>
+                                <li><strong>Uji 2 Arah (2-tailed):</strong> <span id="outTwoTail">-</span></li>
+                            </ul>
+                        </div>
+                    </div>
 
-    const total = giziLanjutDeck.length;
-    const answeredCount = giziLanjutAnswers.filter(a => a !== null).length;
-    const pct = total ? Math.round((answeredCount / total) * 100) : 0;
+                    <div class="canvas-section">
+                        <canvas id="bellCurve" width="550" height="260"></canvas>
+                    </div>
+                </div>
+            </div>
 
-    document.getElementById("quiz-progress-fill-gizi").style.width = `${pct}%`;
-    document.getElementById("quiz-topic-tag-gizi").textContent = item.topic;
-    document.getElementById("quiz-current-num-gizi").textContent = giziLanjutCurrentIdx + 1;
-    document.getElementById("quiz-total-num-gizi").textContent = total;
-    document.getElementById("quiz-question-gizi").textContent = item.q;
+            <div class="card">
+                <h2>Tabel Distribusi Normal Standar</h2>
+                <div class="pill-tabs">
+                    <button class="pill-btn active" id="btn-pos-table" onclick="switchTable('positive')">Nilai Z Positif (0.0 s/d 3.4)</button>
+                    <button class="pill-btn" id="btn-neg-table" onclick="switchTable('negative')">Nilai Z Negatif (-3.4 s/d 0.0)</button>
+                </div>
 
-    const optBox = document.getElementById("quiz-options-gizi");
-    const feedback = document.getElementById("quiz-feedback-gizi");
-    optBox.innerHTML = "";
+                <div id="posTableWrapper" class="table-responsive">
+                    <table class="styled-table z-matrix-table" id="posZTable"></table>
+                </div>
+                <div id="negTableWrapper" class="table-responsive" style="display: none;">
+                    <table class="styled-table z-matrix-table" id="negZTable"></table>
+                </div>
+            </div>
+        </section>
 
-    const chosen = giziLanjutAnswers[giziLanjutCurrentIdx];
-    item.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "option-btn";
-        btn.textContent = `${String.fromCharCode(65 + idx)}. ${optText}`;
+        <!-- 3. LATIHAN SOAL BIOSTATISTIK -->
+        <section id="tab-uts" class="tab-content">
+            <div class="page-title">
+                <h2>Modul Latihan Soal Biostatistik</h2>
+                <p>Pilih nomor soal, ketik jawaban kamu, lalu cek pembahasan resminya secara interaktif.</p>
+            </div>
 
-        if (chosen !== null) {
-            btn.disabled = true;
-            if (idx === item.answer) btn.classList.add("correct");
-            else if (idx === chosen) btn.classList.add("wrong");
-        }
+            <div class="card">
+                <div class="pill-tabs">
+                    <button class="pill-btn active" onclick="showQuiz(1)">Soal 1 (Z-Hb)</button>
+                    <button class="pill-btn" onclick="showQuiz(2)">Soal 2 (Z-Buku)</button>
+                    <button class="pill-btn" onclick="showQuiz(3)">Soal 3 (Poisson)</button>
+                    <button class="pill-btn" onclick="showQuiz(4)">Soal 4 (Binomial)</button>
+                    <button class="pill-btn" onclick="showQuiz(5)">Soal 5 (Peluang Tabel)</button>
+                    <button class="pill-btn" onclick="showQuiz(6)">Soal 6 (Boxplot)</button>
+                </div>
 
-        btn.onclick = () => {
-            giziLanjutAnswers[giziLanjutCurrentIdx] = idx;
-            renderGiziLanjutPalette();
-            renderGiziLanjutQuestion();
-        };
-        optBox.appendChild(btn);
-    });
+                <div id="quizContainer" class="uts-container-box"></div>
+            </div>
+        </section>
 
-    if (chosen !== null) {
-        const isCorrect = chosen === item.answer;
-        feedback.classList.remove("hidden");
-        feedback.innerHTML = `<strong>${isCorrect ? "Benar!" : "Kurang tepat."}</strong> ${item.explanation}`;
-    } else {
-        feedback.classList.add("hidden");
-        feedback.innerHTML = "";
-    }
+        <!-- 4. EPIDEMIOLOGI -->
+        <section id="tab-epidemiologi" class="tab-content">
+            <div class="page-title">
+                <h2>Epidemiologi Penyakit Menular</h2>
+                <p>Modul evaluasi mandiri seputar etiologi, faktor risiko, dan pencegahan penyakit menular.</p>
+            </div>
 
-    const prevBtn = document.getElementById("quiz-prev-btn-gizi");
-    const nextBtn = document.getElementById("quiz-next-btn-gizi");
+            <div class="card">
+                <div id="quiz-start-screen" class="start-banner">
+                    <h3>Modul Latihan Epidemiologi</h3>
+                    <p>Terdiri dari 40 soal pilihan ganda acak dengan navigasi nomor dan pembahasan langsung.</p>
+                    <button id="quiz-start-btn" type="button" class="btn-primary" onclick="startEpidemiologiQuiz()">Mulai Latihan</button>
+                </div>
 
-    prevBtn.classList.toggle("hidden", giziLanjutCurrentIdx === 0);
-    prevBtn.onclick = () => {
-        if (giziLanjutCurrentIdx > 0) {
-            giziLanjutCurrentIdx--;
-            renderGiziLanjutPalette();
-            renderGiziLanjutQuestion();
-        }
-    };
+                <div id="quiz-main-container" class="hidden">
+                    <div class="progress-bar-bg">
+                        <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+                    </div>
 
-    nextBtn.textContent = giziLanjutCurrentIdx === total - 1 ? "Lihat Hasil" : "Soal Selanjutnya →";
-    nextBtn.onclick = () => {
-        if (giziLanjutCurrentIdx < total - 1) {
-            giziLanjutCurrentIdx++;
-            renderGiziLanjutPalette();
-            renderGiziLanjutQuestion();
-        } else {
-            finishGiziLanjutQuiz();
-        }
-    };
-}
+                    <div style="margin-bottom: 1.5rem;">
+                        <span class="palette-title">Navigasi Nomor Soal:</span>
+                        <div id="quiz-number-palette" class="palette-grid"></div>
+                    </div>
 
-function finishGiziLanjutQuiz() {
-    let correct = 0;
-    const topicStats = {};
+                    <div id="quiz-card">
+                        <div class="quiz-card-header">
+                            <span id="quiz-topic-tag" class="topic-tag">Topik</span>
+                            <span class="question-counter">Soal <strong id="quiz-current-num">1</strong> dari <strong id="quiz-total-num">40</strong></span>
+                        </div>
 
-    giziLanjutDeck.forEach((item, i) => {
-        if (!topicStats[item.topic]) topicStats[item.topic] = { ok: 0, total: 0 };
-        topicStats[item.topic].total++;
-        if (giziLanjutAnswers[i] === item.answer) {
-            correct++;
-            topicStats[item.topic].ok++;
-        }
-    });
+                        <h3 id="quiz-question" class="question-text">Memuat soal...</h3>
+                        <div id="quiz-options" class="options-container"></div>
+                        <div id="quiz-feedback" class="info-box hidden"></div>
 
-    const total = giziLanjutDeck.length;
-    const score = total ? Math.round((correct / total) * 100) : 0;
-    const breakdown = Object.entries(topicStats)
-        .map(([t, s]) => `${t}: ${s.ok}/${s.total}`)
-        .join(" • ");
+                        <div class="quiz-nav-footer">
+                            <button id="quiz-prev-btn" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                            <button id="quiz-next-btn" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                        </div>
+                    </div>
+                </div>
 
-    document.getElementById("quiz-main-container-gizi").classList.add("hidden");
-    document.getElementById("quiz-result-card-gizi").classList.remove("hidden");
-    document.getElementById("quiz-final-score-val-gizi").textContent = score;
-    document.getElementById("quiz-final-detail-gizi").textContent =
-        `Benar ${correct} dari ${total} soal (${breakdown}).`;
+                <div id="quiz-result-card" class="hidden result-banner">
+                    <h3>Latihan Selesai</h3>
+                    <div class="score-circle">
+                        <span id="quiz-final-score-val" class="score-num">0</span>
+                        <span class="score-label">SKOR AKHIR</span>
+                    </div>
+                    <p id="quiz-final-detail" class="score-detail"></p>
+                    <button id="quiz-restart-btn" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                </div>
+            </div>
+        </section>
 
-    const restartBtn = document.getElementById("quiz-restart-btn-gizi");
-    restartBtn.onclick = () => startGiziLanjutQuiz();
-}
+        <!-- 5. DINAMIKA KELOMPOK -->
+        <section id="tab-dinamika" class="tab-content">
+            <div class="page-title">
+                <h2>Dinamika Kelompok dalam Kesehatan Masyarakat</h2>
+                <p>Modul evaluasi mandiri seputar konsep kelompok, tahapan Tuckman, team building, dan Johari Window.</p>
+            </div>
+
+            <div class="card">
+                <div id="quiz-start-screen-dinamika" class="start-banner">
+                    <h3>Modul Latihan Dinamika Kelompok</h3>
+                    <p>Terdiri dari 30 soal pilihan ganda acak dari seluruh materi perkuliahan.</p>
+                    <button type="button" class="btn-primary" onclick="startDinamikaQuiz()">Mulai Latihan</button>
+                </div>
+
+                <div id="quiz-main-container-dinamika" class="hidden">
+                    <div class="progress-bar-bg">
+                        <div id="quiz-progress-fill-dinamika" class="progress-bar-fill"></div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <span class="palette-title">Navigasi Nomor Soal:</span>
+                        <div id="quiz-number-palette-dinamika" class="palette-grid"></div>
+                    </div>
+
+                    <div id="quiz-card-dinamika">
+                        <div class="quiz-card-header">
+                            <span id="quiz-topic-tag-dinamika" class="topic-tag">Topik</span>
+                            <span class="question-counter">Soal <strong id="quiz-current-num-dinamika">1</strong> dari <strong id="quiz-total-num-dinamika">30</strong></span>
+                        </div>
+
+                        <h3 id="quiz-question-dinamika" class="question-text">Memuat soal...</h3>
+                        <div id="quiz-options-dinamika" class="options-container"></div>
+                        <div id="quiz-feedback-dinamika" class="info-box hidden"></div>
+
+                        <div class="quiz-nav-footer">
+                            <button id="quiz-prev-btn-dinamika" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                            <button id="quiz-next-btn-dinamika" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-result-card-dinamika" class="hidden result-banner">
+                    <h3>Latihan Selesai</h3>
+                    <div class="score-circle">
+                        <span id="quiz-final-score-val-dinamika" class="score-num">0</span>
+                        <span class="score-label">SKOR AKHIR</span>
+                    </div>
+                    <p id="quiz-final-detail-dinamika" class="score-detail"></p>
+                    <button id="quiz-restart-btn-dinamika" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ERGONOMI & LINGKUNGAN KERJA -->
+        <section id="tab-ergonomi" class="tab-content">
+            <div class="page-title">
+                <h2>Ergonomi & Lingkungan Kerja</h2>
+                <p>Modul evaluasi mandiri seputar higiene industri, faktor bahaya K3, budaya 5R, dan investigasi lingkungan.</p>
+            </div>
+
+            <div class="card">
+                <div id="quiz-start-screen-ergonomi" class="start-banner">
+                    <h3>Modul Latihan Ergonomi & Lingkungan Kerja</h3>
+                    <p>Terdiri dari 40 soal pilihan ganda acak dari seluruh materi perkuliahan K3 dan Ergonomi.</p>
+                    <button type="button" class="btn-primary" onclick="startErgonomiQuiz()">Mulai Latihan</button>
+                </div>
+
+                <div id="quiz-main-container-ergonomi" class="hidden">
+                    <div class="progress-bar-bg">
+                        <div id="quiz-progress-fill-ergonomi" class="progress-bar-fill"></div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <span class="palette-title">Navigasi Nomor Soal:</span>
+                        <div id="quiz-number-palette-ergonomi" class="palette-grid"></div>
+                    </div>
+
+                    <div id="quiz-card-ergonomi">
+                        <div class="quiz-card-header">
+                            <span id="quiz-topic-tag-ergonomi" class="topic-tag">Topik</span>
+                            <span class="question-counter">Soal <strong id="quiz-current-num-ergonomi">1</strong> dari <strong id="quiz-total-num-ergonomi">40</strong></span>
+                        </div>
+
+                        <h3 id="quiz-question-ergonomi" class="question-text">Memuat soal...</h3>
+                        <div id="quiz-options-ergonomi" class="options-container"></div>
+                        <div id="quiz-feedback-ergonomi" class="info-box hidden"></div>
+
+                        <div class="quiz-nav-footer">
+                            <button id="quiz-prev-btn-ergonomi" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                            <button id="quiz-next-btn-ergonomi" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-result-card-ergonomi" class="hidden result-banner">
+                    <h3>Latihan Selesai</h3>
+                    <div class="score-circle">
+                        <span id="quiz-final-score-val-ergonomi" class="score-num">0</span>
+                        <span class="score-label">SKOR AKHIR</span>
+                    </div>
+                    <p id="quiz-final-detail-ergonomi" class="score-detail"></p>
+                    <button id="quiz-restart-btn-ergonomi" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6B. ERGONOMI LANJUT (TM 9 - TM 13) -->
+        <section id="tab-ergonomi_lanjut" class="tab-content">
+            <div class="page-title">
+                <h2>Ergonomi Lanjut &amp; Lingkungan Kerja (TM 9–13)</h2>
+                <p>Ringkasan materi dan bank soal CBT faktor manusia/sarpras, fisik, kimia, biologi, ergonomi, dan antropometri.</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button type="button" class="pill-btn active" id="btn-el-mode-materi" onclick="switchErgonomiLanjutMode('materi')">1. Ringkasan Materi</button>
+                    <button type="button" class="pill-btn" id="btn-el-mode-kuis" onclick="switchErgonomiLanjutMode('kuis')">2. Bank Soal CBT (40 Soal)</button>
+                </div>
+
+                <div id="el-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="el-topik-pills">
+                        <button type="button" class="pill-btn active" onclick="showErgonomiLanjutMateri('manusia_sarpras', this)">Manusia &amp; Sarpras</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('fisik', this)">Fisik</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('kimia', this)">Kimia</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('biologi', this)">Biologi</button>
+                        <button type="button" class="pill-btn" onclick="showErgonomiLanjutMateri('ergonomi', this)">Ergonomi</button>
+                    </div>
+                    <div id="el-materi-display" class="uts-container-box"></div>
+                </div>
+
+                <div id="el-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-el" class="start-banner">
+                        <h3>Simulasi Soal Ergonomi Lanjut (TM 9–13)</h3>
+                        <p>40 soal pilihan ganda acak dengan navigasi nomor, pembahasan, dan rekap per topik.</p>
+                        <button type="button" class="btn-primary" onclick="startErgonomiLanjutQuiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-el" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-el" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-el" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-el">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-el" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-el">1</strong> dari <strong id="quiz-total-num-el">40</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-el" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-el" class="options-container"></div>
+                            <div id="quiz-feedback-el" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-el" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-el" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-el" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-el" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-el" class="score-detail"></p>
+                        <button id="quiz-restart-btn-el" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GIZI KESEHATAN MASYARAKAT -->
+        <section id="tab-gizi" class="tab-content">
+            <div class="page-title">
+                <h2>Gizi Kesehatan Masyarakat &amp; Daur Kehidupan</h2>
+                <p>Ringkasan materi dan 40 bank soal CBT (Gizi Mikro, Makro, Infeksi, dan Degeneratif/SEM).</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button type="button" class="pill-btn active" id="btn-gizi-mode-materi" onclick="switchGiziLanjutMode('materi')">1. Ringkasan Materi</button>
+                    <button type="button" class="pill-btn" id="btn-gizi-mode-kuis" onclick="switchGiziLanjutMode('kuis')">2. Bank Soal CBT (40 Soal)</button>
+                </div>
+
+                <div id="gizi-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="gizi-topik-pills">
+                        <button type="button" class="pill-btn active" onclick="showGiziLanjutMateri('mikro', this)">Gizi Mikro</button>
+                        <button type="button" class="pill-btn" onclick="showGiziLanjutMateri('kurang_makro', this)">Kurang Makro</button>
+                        <button type="button" class="pill-btn" onclick="showGiziLanjutMateri('lebih_makro', this)">Lebih Makro</button>
+                        <button type="button" class="pill-btn" onclick="showGiziLanjutMateri('infeksi', this)">Infeksi</button>
+                        <button type="button" class="pill-btn" onclick="showGiziLanjutMateri('degeneratif', this)">Degeneratif &amp; SEM</button>
+                    </div>
+                    <div id="gizi-materi-display" class="uts-container-box"></div>
+                </div>
+
+                <div id="gizi-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-gizi" class="start-banner">
+                        <h3>Modul Latihan Gizi Kesehatan Masyarakat</h3>
+                        <div class="input-group" style="max-width: 320px; margin: 0 auto 1rem;">
+                            <label for="giziTopicFilter">Filter Topik:</label>
+                            <select id="giziTopicFilter" class="styled-select">
+                                <option value="ALL">Semua Topik (40 Soal)</option>
+                                <option value="Gizi Mikro">Gizi Mikro</option>
+                                <option value="Kekurangan Makro">Kekurangan Makro</option>
+                                <option value="Kelebihan Makro">Kelebihan Makro</option>
+                                <option value="Infeksi">Infeksi</option>
+                                <option value="Degeneratif">Degeneratif &amp; SEM</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn-primary" onclick="startGiziLanjutQuiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-gizi" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-gizi" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-gizi" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-gizi">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-gizi" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-gizi">1</strong> dari <strong id="quiz-total-num-gizi">40</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-gizi" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-gizi" class="options-container"></div>
+                            <div id="quiz-feedback-gizi" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-gizi" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-gizi" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-gizi" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-gizi" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-gizi" class="score-detail"></p>
+                        <button id="quiz-restart-btn-gizi" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. DASAR KESEHATAN REPRODUKSI -->
+        <section id="tab-daskespro" class="tab-content">
+            <div class="page-title">
+                <h2>Dasar Kesehatan Reproduksi & Keluarga</h2>
+                <p>Modul evaluasi mandiri seputar PKPR, KB, Safe Motherhood, ANC terpadu, dan kesehatan reproduksi remaja.</p>
+            </div>
+
+            <div class="card">
+                <div id="quiz-start-screen-daskespro" class="start-banner">
+                    <h3>Modul Latihan Dasar Kesehatan Reproduksi</h3>
+                    <p>Terdiri dari 40 soal pilihan ganda dari seluruh materi perkuliahan DasKesPro.</p>
+                    <button type="button" class="btn-primary" onclick="startDaskesproQuiz()">Mulai Latihan</button>
+                </div>
+
+                <div id="quiz-main-container-daskespro" class="hidden">
+                    <div class="progress-bar-bg">
+                        <div id="quiz-progress-fill-daskespro" class="progress-bar-fill"></div>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <span class="palette-title">Navigasi Nomor Soal:</span>
+                        <div id="quiz-number-palette-daskespro" class="palette-grid"></div>
+                    </div>
+
+                    <div id="quiz-card-daskespro">
+                        <div class="quiz-card-header">
+                            <span id="quiz-topic-tag-daskespro" class="topic-tag">Topik</span>
+                            <span class="question-counter">Soal <strong id="quiz-current-num-daskespro">1</strong> dari <strong id="quiz-total-num-daskespro">40</strong></span>
+                        </div>
+
+                        <h3 id="quiz-question-daskespro" class="question-text">Memuat soal...</h3>
+                        <div id="quiz-options-daskespro" class="options-container"></div>
+                        <div id="quiz-feedback-daskespro" class="info-box hidden"></div>
+
+                        <div class="quiz-nav-footer">
+                            <button id="quiz-prev-btn-daskespro" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                            <button id="quiz-next-btn-daskespro" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-result-card-daskespro" class="hidden result-banner">
+                    <h3>Latihan Selesai</h3>
+                    <div class="score-circle">
+                        <span id="quiz-final-score-val-daskespro" class="score-num">0</span>
+                        <span class="score-label">SKOR AKHIR</span>
+                    </div>
+                    <p id="quiz-final-detail-daskespro" class="score-detail"></p>
+                    <button id="quiz-restart-btn-daskespro" type="button" class="btn-primary" style="margin: 0 auto;" onclick="location.reload()">Coba Lagi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. GENERATOR CITASI -->
+        <section id="tab-citasi" class="tab-content">
+            <div class="page-title">
+                <h2>Generator Referensi & Citasi Otomatis</h2>
+                <p>Format daftar pustaka standar APA 7th Edition dan Vancouver secara instan untuk tugas kuliah dan laporan.</p>
+            </div>
+
+            <div class="card">
+                <div class="citation-grid">
+                    <div class="input-group">
+                        <label for="citAuthor">Nama Penulis (Format: Belakang, Inisial Depan):</label>
+                        <input type="text" id="citAuthor" placeholder="Contoh: Ramadhania, R. atau Smith, J. D.">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="citYear">Tahun Terbit:</label>
+                        <input type="text" id="citYear" placeholder="Contoh: 2026">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="citTitle">Judul Artikel / Buku:</label>
+                        <input type="text" id="citTitle" placeholder="Contoh: Penerapan Biostatistik dalam Kesehatan Masyarakat">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="citJournal">Nama Jurnal / Penerbit:</label>
+                        <input type="text" id="citJournal" placeholder="Contoh: Jurnal Kesehatan Masyarakat Indonesia">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="citStyle">Gaya Format Citasi:</label>
+                        <select id="citStyle" class="styled-select">
+                            <option value="apa">APA 7th Edition</option>
+                            <option value="vancouver">Vancouver</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-primary" type="button" onclick="generateCitation()" style="width: 100%; margin-top: 1rem;">Buat Citasi</button>
+
+                <div id="citResultBox" class="result-box hidden" style="margin-top: 1.5rem;">
+                    <h3>Hasil Citasi (Siap Salin):</h3>
+                    <div id="citOutputText" class="citation-output"></div>
+                    <button class="btn-secondary" type="button" onclick="copyCitation()" style="margin-top: 0.8rem; width: 100%;">Salin ke Clipboard</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. BIOSTATISTIK LANJUT (TM 8 - TM 13) -->
+        <section id="tab-biostat2" class="tab-content">
+            <div class="page-title">
+                <h2>Biostatistik Inferensial (TM 8 – TM 13)</h2>
+                <p>Rangkuman rumus, syarat uji, cara baca tabel statistik, dan latihan soal dari PPT TM 8 s/d TM 13.</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button class="pill-btn active" id="btn-b2-mode-materi" onclick="switchBiostat2Mode('materi')">1. Materi & Rumus (TM 8–13)</button>
+                    <button class="pill-btn" id="btn-b2-mode-kuis" onclick="switchBiostat2Mode('kuis')">2. Latihan Soal PPT (20 Soal)</button>
+                </div>
+
+                <div id="b2-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="b2-tm-pills">
+                        <button class="pill-btn active" onclick="showBiostat2Materi('tm8', this)">TM 8: Pendugaan Z</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm9', this)">TM 9: Uji Hipotesis</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm10', this)">TM 10: Uji t</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm11', this)">TM 11: ANOVA & Kruskal</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm12', this)">TM 12: Korelasi & Regresi</button>
+                        <button class="pill-btn" onclick="showBiostat2Materi('tm13', this)">TM 13: Kai Kuadrat</button>
+                    </div>
+                    <div id="b2-materi-display" class="uts-container-box" style="margin-top: 1rem;"></div>
+                </div>
+
+                <div id="b2-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-biostat2" class="start-banner">
+                        <h3>Simulasi Latsol PPT (TM 8 – TM 13)</h3>
+                        <p>Terdiri dari 20 soal latihan dan studi kasus dari PPT perkuliahan lengkap dengan pembahasan hitungan.</p>
+                        <button type="button" class="btn-primary" onclick="startBiostat2Quiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-biostat2" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-biostat2" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-biostat2" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-biostat2">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-biostat2" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-biostat2">1</strong> dari <strong id="quiz-total-num-biostat2">20</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-biostat2" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-biostat2" class="options-container"></div>
+                            <div id="quiz-feedback-biostat2" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-biostat2" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-biostat2" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-biostat2" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-biostat2" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-biostat2" class="score-detail"></p>
+                        <button id="quiz-restart-btn-biostat2" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. KESEHATAN REPRODUKSI LANJUT & SIKLUS HIDUP -->
+        <section id="tab-kespro" class="tab-content">
+            <div class="page-title">
+                <h2>Kesehatan Reproduksi Lanjut &amp; Siklus Hidup</h2>
+                <p>Ringkasan materi dan bank soal CBT dari TM 9–14, Buku KIA 2024, dan Bagan SDIDTK.</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button type="button" class="pill-btn active" id="btn-kespro-mode-materi" onclick="switchKesproMode('materi')">1. Ringkasan Materi</button>
+                    <button type="button" class="pill-btn" id="btn-kespro-mode-kuis" onclick="switchKesproMode('kuis')">2. Bank Soal CBT (40 Soal)</button>
+                </div>
+
+                <div id="kespro-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="kespro-topik-pills">
+                        <button type="button" class="pill-btn active" onclick="showKesproMateri('persalinan', this)">Persalinan</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('nifas', this)">Nifas</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('kia2024', this)">Buku KIA 2024</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('sdidtk', this)">SDIDTK</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('menyusui', this)">Menyusui</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('lansia', this)">Lansia</button>
+                    </div>
+                    <div id="kespro-materi-display" class="uts-container-box"></div>
+                </div>
+
+                <div id="kespro-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-kespro" class="start-banner">
+                        <h3>Simulasi Soal Kespro Lanjut &amp; Siklus Hidup</h3>
+                        <p>40 soal pilihan ganda acak dengan navigasi nomor, pembahasan, dan rekap per topik.</p>
+                        <button type="button" class="btn-primary" onclick="startKesproQuiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-kespro" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-kespro" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-kespro" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-kespro">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-kespro" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-kespro">1</strong> dari <strong id="quiz-total-num-kespro">40</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-kespro" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-kespro" class="options-container"></div>
+                            <div id="quiz-feedback-kespro" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-kespro" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-kespro" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-kespro" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-kespro" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-kespro" class="score-detail"></p>
+                        <button id="quiz-restart-btn-kespro" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ratrakit. Engineered with Vanilla JS by <a href="https://github.com/ratra-raturamadhania" target="_blank">ratra-raturamadhania</a>.</p>
+    </footer>
+
+    <!-- SCRIPT INTI -->
+    <script src="script.js"></script>
+    <script src="uts.js"></script>
+    <script src="biostat2.js"></script>
+    <script src="epidemiologi.js"></script>
+    <script src="dinamika.js"></script>
+    <script src="ergonomi.js"></script>
+    <script src="ergonomi_lanjut.js"></script>
+    <script src="gizi_kesmas_lanjut.js"></script>
+    <script src="daskespro.js"></script>
+    <script src="kespro.js"></script>
+</body>
+</html>
