@@ -301,7 +301,7 @@ function switchMainTab(tabName) {
     if (dropdown) dropdown.classList.remove('show');
 
     const navLinks = document.getElementById('navLinks');
-    if (navLinks) navLinks.classList.remove('show');
+    if (navLinks) navLinks.classList.remove('open');
 
     if (tabName === 'kalkulator' && typeof calculateZ === 'function') {
         calculateZ();
@@ -309,6 +309,8 @@ function switchMainTab(tabName) {
         showQuiz(1);
     } else if (tabName === 'biostat2' && typeof showBiostat2Materi === 'function') {
         showBiostat2Materi('tm8');
+    } else if (tabName === 'kespro' && typeof showKesproMateri === 'function') {
+        showKesproMateri('persalinan');
     }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -317,6 +319,6 @@ function switchMainTab(tabName) {
 function toggleNavMenu() {
     const navLinks = document.getElementById('navLinks');
     if (navLinks) {
-        navLinks.classList.toggle('show');
+        navLinks.classList.toggle('open');
     }
 }
