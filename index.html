@@ -49,6 +49,7 @@
                         <button class="dropdown-item" id="btn-ergonomi" onclick="switchMainTab('ergonomi')">Ergonomi & Lingkungan Kerja</button>
                         <button class="dropdown-item" id="btn-gizi" onclick="switchMainTab('gizi')">Gizi Kesmas</button>
                         <button class="dropdown-item" id="btn-daskespro" onclick="switchMainTab('daskespro')">Dasar Kespro</button>
+                        <button class="dropdown-item" id="btn-kespro" onclick="switchMainTab('kespro')">Kespro Lanjut (TM 9–14)</button>
                         <button class="dropdown-item" id="btn-citasi" onclick="switchMainTab('citasi')">Generator Citasi</button>
                     </div>
                 </div>
@@ -142,6 +143,15 @@
                     <h3>Dasar Kesehatan Reproduksi</h3>
                     <p>40 bank soal kuis seputar PKPR, KB, Safe Motherhood, ANC terpadu, dan kesehatan reproduksi remaja.</p>
                     <span class="card-link">Mulai Kuis &rarr;</span>
+                </div>
+
+                <div class="feature-card" onclick="switchMainTab('kespro')">
+                    <div class="feature-icon icon-emerald">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-4.35-9-8.5C.6 9.2 2.4 4.5 7 4.5c2.1 0 3.7 1.1 5 2.7 1.3-1.6 2.9-2.7 5-2.7 4.6 0 6.4 4.7 4 8-3 4.15-9 8.5-9 8.5z"/></svg>
+                    </div>
+                    <h3>Kespro Lanjut &amp; Siklus Hidup</h3>
+                    <p>Ringkasan &amp; 40 bank soal CBT persalinan, nifas, Buku KIA 2024, SDIDTK, ASI eksklusif, dan lansia.</p>
+                    <span class="card-link">Mulai Belajar &rarr;</span>
                 </div>
 
                 <div class="feature-card" onclick="switchMainTab('citasi')">
@@ -620,6 +630,78 @@
             </div>
         </section>
 
+        <!-- 11. KESEHATAN REPRODUKSI LANJUT & SIKLUS HIDUP -->
+        <section id="tab-kespro" class="tab-content">
+            <div class="page-title">
+                <h2>Kesehatan Reproduksi Lanjut &amp; Siklus Hidup</h2>
+                <p>Ringkasan materi dan bank soal CBT dari TM 9–14, Buku KIA 2024, dan Bagan SDIDTK.</p>
+            </div>
+
+            <div class="card">
+                <div class="pill-tabs">
+                    <button type="button" class="pill-btn active" id="btn-kespro-mode-materi" onclick="switchKesproMode('materi')">1. Ringkasan Materi</button>
+                    <button type="button" class="pill-btn" id="btn-kespro-mode-kuis" onclick="switchKesproMode('kuis')">2. Bank Soal CBT (40 Soal)</button>
+                </div>
+
+                <div id="kespro-materi-section" style="margin-top: 1rem;">
+                    <div class="pill-tabs" id="kespro-topik-pills">
+                        <button type="button" class="pill-btn active" onclick="showKesproMateri('persalinan', this)">Persalinan</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('nifas', this)">Nifas</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('kia2024', this)">Buku KIA 2024</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('sdidtk', this)">SDIDTK</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('menyusui', this)">Menyusui</button>
+                        <button type="button" class="pill-btn" onclick="showKesproMateri('lansia', this)">Lansia</button>
+                    </div>
+                    <div id="kespro-materi-display" class="uts-container-box"></div>
+                </div>
+
+                <div id="kespro-kuis-section" class="hidden" style="margin-top: 1rem;">
+                    <div id="quiz-start-screen-kespro" class="start-banner">
+                        <h3>Simulasi Soal Kespro Lanjut &amp; Siklus Hidup</h3>
+                        <p>40 soal pilihan ganda acak dengan navigasi nomor, pembahasan, dan rekap per topik.</p>
+                        <button type="button" class="btn-primary" onclick="startKesproQuiz()">Mulai Latihan</button>
+                    </div>
+
+                    <div id="quiz-main-container-kespro" class="hidden">
+                        <div class="progress-bar-bg">
+                            <div id="quiz-progress-fill-kespro" class="progress-bar-fill"></div>
+                        </div>
+
+                        <div style="margin-bottom: 1.5rem;">
+                            <span class="palette-title">Navigasi Nomor Soal:</span>
+                            <div id="quiz-number-palette-kespro" class="palette-grid"></div>
+                        </div>
+
+                        <div id="quiz-card-kespro">
+                            <div class="quiz-card-header">
+                                <span id="quiz-topic-tag-kespro" class="topic-tag">Topik</span>
+                                <span class="question-counter">Soal <strong id="quiz-current-num-kespro">1</strong> dari <strong id="quiz-total-num-kespro">40</strong></span>
+                            </div>
+
+                            <h3 id="quiz-question-kespro" class="question-text">Memuat soal...</h3>
+                            <div id="quiz-options-kespro" class="options-container"></div>
+                            <div id="quiz-feedback-kespro" class="info-box hidden"></div>
+
+                            <div class="quiz-nav-footer">
+                                <button id="quiz-prev-btn-kespro" type="button" class="btn-secondary hidden">&larr; Soal Sebelumnya</button>
+                                <button id="quiz-next-btn-kespro" type="button" class="btn-primary" style="margin-left: auto;">Soal Selanjutnya &rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="quiz-result-card-kespro" class="hidden result-banner">
+                        <h3>Latihan Selesai</h3>
+                        <div class="score-circle">
+                            <span id="quiz-final-score-val-kespro" class="score-num">0</span>
+                            <span class="score-label">SKOR AKHIR</span>
+                        </div>
+                        <p id="quiz-final-detail-kespro" class="score-detail"></p>
+                        <button id="quiz-restart-btn-kespro" type="button" class="btn-primary" style="margin: 0 auto;">Coba Lagi</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -635,5 +717,6 @@
     <script src="ergonomi.js"></script>
     <script src="gizi.js"></script>
     <script src="daskespro.js"></script>
+    <script src="kespro.js"></script>
 </body>
 </html>
