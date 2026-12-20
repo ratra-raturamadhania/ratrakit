@@ -308,6 +308,8 @@ function switchMainTab(tabName) {
         showBiostat2Materi('tm8');
     } else if (tabName === 'ergonomi_lanjut' && typeof showErgonomiLanjutMateri === 'function') {
         showErgonomiLanjutMateri('manusia_sarpras');
+    } else if (tabName === 'gizi' && typeof showGiziLanjutMateri === 'function') {
+        showGiziLanjutMateri('mikro');
     } else if (tabName === 'kespro' && typeof showKesproMateri === 'function') {
         showKesproMateri('persalinan');
     }
